@@ -84,6 +84,83 @@
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
   .shake{animation:shake .15s linear 4}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+  /* luce sul passo di adesso: leggera, forte dopo 20 secondi (stesse regole degli esercizi) */
+  .luce{animation:luce 1.3s ease-in-out infinite !important}
+  .luce-forte{animation:luceforte .7s ease-in-out infinite !important;z-index:6}
+  @keyframes luce{0%,100%{box-shadow:0 0 4px 2px #ffe14d}50%{box-shadow:0 0 16px 6px #ffe14d}}
+  @keyframes luceforte{0%,100%{box-shadow:0 0 10px 5px #ffe14d,0 0 0 4px #fff;transform:scale(1)}50%{box-shadow:0 0 42px 20px #ffe14d,0 0 0 6px #fff;transform:scale(1.14)}}
+  .tondo{position:fixed;bottom:auto;top:10px;width:56px;height:56px;border-radius:50%;background:#fff;border:none;cursor:pointer;box-shadow:0 4px 0 #9aa;z-index:75;display:flex;align-items:center;justify-content:center;right:82px}
+  .tondo svg{width:36px;height:36px}
+  #casa{right:148px}
+  #inizio{position:fixed;inset:0;background:rgba(15,22,40,.86);display:flex;align-items:center;justify-content:center;z-index:72}
+  #via{width:200px;height:200px;border-radius:50%;background:#2fa84f;border:10px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #via svg{width:110px;height:110px}
+  #einstein{position:fixed;right:30px;bottom:-240px;width:200px;height:220px;z-index:40;pointer-events:none;transition:bottom .5s cubic-bezier(.3,1.6,.5,1)}
+  #einstein.su{bottom:200px;animation:dondola 1s ease-in-out infinite}
+  #einstein svg,#einstein img{width:100%;height:100%;object-fit:contain}
+  #einstein .disco{width:200px;height:200px;border-radius:50%;background:#2c2c2c;border:8px solid #ffc400;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #einstein .disco img{width:82%;height:82%}
+  @keyframes dondola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  #signora{position:fixed;left:-260px;bottom:190px;width:220px;height:300px;z-index:40;pointer-events:none}
+  #signora.passa{animation:passa 9s linear forwards}
+  #signora.passa svg{animation:passetti .45s ease-in-out infinite}
+  #signora.passa.inciampa svg{animation:inciampa .9s ease-in-out 1}
+  @keyframes passa{0%{left:-260px}30%{left:24vw}70%{left:40vw}100%{left:105vw}}
+  @keyframes passetti{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}}
+  @keyframes inciampa{0%{transform:rotate(0)}35%{transform:rotate(24deg) translate(18px,12px)}65%{transform:rotate(-12deg)}100%{transform:rotate(0)}}
+
+  #notte{position:fixed;inset:0;z-index:73;display:none;background:#10162e}
+  #notte svg{width:100%;height:100%}
+  #notte .buio{opacity:0;transition:opacity 1.6s}
+  #notte.spento .buio{opacity:.62}
+  #notte .luce-lampada{transition:opacity .3s}
+  #notte.spento .luce-lampada{opacity:0}
+  #notte .cammina{transform:translate(0,0);transition:transform 3s linear}
+  #notte.vaaletto .cammina{transform:translate(430px,0)}
+  #notte .inpiedi{opacity:1}#notte .aletto{opacity:0}
+  #notte.dorme .inpiedi{opacity:0}#notte.dorme .aletto{opacity:1}
+  #notte .zzz{opacity:0}#notte.dorme .zzz{animation:zzz 2s ease-in-out infinite}
+  @keyframes zzz{0%{opacity:0;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(40px,-80px)}}
+  #caffe{position:fixed;right:26px;top:82px;width:130px;height:150px;z-index:30;pointer-events:none;display:none}
+  #caffe svg{width:100%;height:100%}
+  #caffe .fumo{animation:fumo 2.2s ease-in-out infinite}
+  @keyframes fumo{0%{opacity:0;transform:translateY(14px)}45%{opacity:.95}100%{opacity:0;transform:translateY(-16px)}}
+
+  #fattorino{position:fixed;left:-240px;bottom:190px;width:200px;height:300px;z-index:40;pointer-events:none;transition:left 2s linear}
+  #fattorino.dentro{left:34vw}
+  #fattorino.dentro svg,#fattorino.va svg{animation:passetti .45s ease-in-out 4}
+  #pizza{position:fixed;right:20px;top:96px;width:150px;height:90px;z-index:30;pointer-events:none;display:none}
+  #blackout{position:fixed;inset:0;background:#05070f;z-index:73;display:none;align-items:center;justify-content:center}
+  #blackout svg{width:300px;height:120px;animation:occhi 1.6s ease-in-out infinite}
+  @keyframes occhi{0%,40%,60%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+  #lampo{position:fixed;inset:0;background:#fff;z-index:73;opacity:0;pointer-events:none;transition:opacity .35s}
+  #botto{position:fixed;left:62vw;top:240px;width:260px;height:260px;z-index:40;pointer-events:none;display:none}
+  #botto svg{width:100%;height:100%;overflow:visible}
+  #botto .scoppio{opacity:0;transform-origin:130px 150px}
+  #botto.boom .scoppio{animation:scoppio 1.4s ease-out forwards}
+  #botto.boom .ampolla{opacity:0}
+  #botto .ampolla{animation:trema .18s linear infinite}
+  @keyframes trema{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  @keyframes scoppio{0%{opacity:1;transform:scale(.2)}35%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5) translateY(-40px)}}
+
+  #beltLine:not(.belt-run){animation:belt 1.6s linear infinite}
+  #blueprint{position:relative;overflow:hidden}
+  #blueprint::after{content:'';position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(transparent,rgba(140,225,255,.4));border-bottom:3px solid #8ce1ff;pointer-events:none;animation:scansione 3.4s linear infinite}
+  @keyframes scansione{to{top:100%}}
+
+  /* signora e pizza passano solo nello spazio libero a destra: mai davanti al robot o al progetto */
+  #signora{left:101vw;bottom:196px;width:170px;height:232px}
+  @keyframes passa{0%{left:101vw}28%{left:77vw}72%{left:76vw}100%{left:101vw}}
+  #fattorino{left:101vw;bottom:196px;width:170px;height:255px}
+  #fattorino.dentro{left:70vw}
+  #caffe,#pizza{border-bottom:10px solid #8f7a62;border-radius:0 0 6px 6px}
+  #caffe{height:156px}
+  #botto{left:74vw;top:225px}
+  #botto .pezzo-vola{opacity:0}
+  #botto.boom .pezzo-vola{animation:vola 1.4s ease-out forwards}
+  @keyframes vola{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
+  #notte.spento .buio{opacity:.42}
 </style>
 </head>
 <body>
@@ -105,6 +182,57 @@
 <svg id="hand" viewBox="0 0 40 40"><path d="M14 22V8a3 3 0 0 1 6 0v10l1-1a3 3 0 0 1 4 0l1 1a3 3 0 0 1 4 1l1 1a3 3 0 0 1 3 3v5c0 6-4 9-9 9h-3c-3 0-5-1-7-3l-6-7a3 3 0 0 1 4-4z" fill="#ffd9b3" stroke="#333" stroke-width="2"/></svg>
 <div id="overlay"><svg class="lab" id="labSvg" viewBox="0 0 900 380"></svg><div id="next"><svg viewBox="0 0 60 60"><path d="M10 24h24V10l20 20-20 20V36H10z" fill="#fff"/></svg></div></div>
 
+
+<div id="inizio"><div id="via" role="button" aria-label="Gioca"><svg viewBox="0 0 60 60"><path d="M18 10L50 30L18 50Z" fill="#fff"/></svg></div></div>
+<button class="tondo" id="musica" aria-label="Suoni"><svg viewBox="0 0 60 60"><path d="M8 22H18L32 10V50L18 38H8Z" fill="#2c2c2c"/><path class="onde" d="M40 20a14 14 0 0 1 0 20M47 13a24 24 0 0 1 0 34" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/><path class="no" d="M40 20L56 40M56 20L40 40" stroke="#e5484d" stroke-width="6" stroke-linecap="round" style="display:none"/></svg></button>
+<button class="tondo" id="casa" aria-label="Menu"><svg viewBox="0 0 60 60"><path d="M6 30L30 8L54 30M14 26V50H46V26" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="34" width="10" height="16" fill="#2c2c2c"/></svg></button>
+<div id="einstein"><div class="disco"><img alt=""></div></div>
+<div id="notte"><svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet">
+ <rect width="900" height="500" fill="#e9dcc4"/><rect y="420" width="900" height="80" fill="#a07c52"/>
+ <rect x="60" y="60" width="150" height="130" rx="10" fill="#17244f" stroke="#7a5a36" stroke-width="10"/><path d="M160 88a30 30 0 1 0 22 48 38 38 0 0 1-22-48z" fill="#ffe9a8"/>
+ <path class="luce-lampada" d="M450 90L330 420h240z" fill="#ffe14d" opacity=".35"/><path d="M450 0v62" stroke="#444" stroke-width="6"/><path d="M412 96q38-62 76 0z" fill="#2c2c2c"/><circle class="luce-lampada" cx="450" cy="100" r="13" fill="#ffe14d"/>
+ <rect x="600" y="340" width="260" height="60" rx="14" fill="#c0504d"/><rect x="590" y="260" width="24" height="170" rx="8" fill="#7a5a36"/><rect x="850" y="310" width="24" height="120" rx="8" fill="#7a5a36"/><rect x="614" y="322" width="76" height="30" rx="14" fill="#fff"/>
+ <g class="cammina inpiedi"><g transform="translate(240,230)"><path d="M-40 60q-44 30-34 84M40 60q44 30 34 84" fill="none" stroke="#c7ced8" stroke-width="24" stroke-linecap="round"/><circle cx="-74" cy="148" r="12" fill="#f2c9a0"/><circle cx="74" cy="148" r="12" fill="#f2c9a0"/><path d="M-46 44h92l18 120h-128z" fill="#fff" stroke="#c7ced8" stroke-width="4"/><path d="M-22 164v30M22 164v30" stroke="#4a5568" stroke-width="18" stroke-linecap="round"/><circle cx="0" cy="0" r="46" fill="#f2c9a0"/><path d="M-46 6q-40-10-24-34-14-30 22-28 8-30 38-16 22-24 40 4 34-4 22 28 26 20-6 46-2-42-46-42t-46 42z" fill="#f4f4f4" stroke="#cfcfcf" stroke-width="3"/><path d="M-24 18q12-12 24 0 12-12 24 0-10 16-24 6-14 10-24-6z" fill="#f4f4f4" stroke="#cfcfcf" stroke-width="2"/><path d="M-26 -4q8 8 16 0M10 -4q8 8 16 0" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/></g></g>
+ <g class="aletto"><g transform="translate(655,300) rotate(-14)"><circle cx="0" cy="0" r="46" fill="#f2c9a0"/><path d="M-46 6q-40-10-24-34-14-30 22-28 8-30 38-16 22-24 40 4 34-4 22 28 26 20-6 46-2-42-46-42t-46 42z" fill="#f4f4f4" stroke="#cfcfcf" stroke-width="3"/><path d="M-24 18q12-12 24 0 12-12 24 0-10 16-24 6-14 10-24-6z" fill="#f4f4f4" stroke="#cfcfcf" stroke-width="2"/><path d="M-26 -4q8 8 16 0M10 -4q8 8 16 0" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/></g><path d="M690 330q80-34 170 6v54H690z" fill="#4f7fd1" stroke="#35599a" stroke-width="4"/></g>
+ <rect class="buio" width="900" height="500" fill="#050818"/>
+ <g class="zzz" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M700 240h30l-30 30h30"/><path d="M742 195h22l-22 22h22"/></g>
+</svg></div>
+<div id="caffe"><svg viewBox="0 0 130 150"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path class="fumo" d="M45 62q-14-18 0-30t0-26"/><path class="fumo" style="animation-delay:.7s" d="M75 62q14-18 0-30t0-26"/></g><ellipse cx="60" cy="136" rx="58" ry="11" fill="#cfd6dd"/><path d="M20 72h80l-8 52q-3 14-32 14t-32-14z" fill="#e5484d" stroke="#a92f34" stroke-width="4"/><path d="M98 82q30-2 24 22-4 14-28 12" fill="none" stroke="#a92f34" stroke-width="10" stroke-linecap="round"/><ellipse cx="60" cy="72" rx="40" ry="9" fill="#5a3418"/></svg></div>
+<div id="fattorino"><svg viewBox="0 0 200 300">
+ <ellipse cx="95" cy="288" rx="70" ry="9" fill="#000" opacity=".18"/>
+ <path d="M72 218v62M114 218v62" stroke="#2f3b52" stroke-width="18" stroke-linecap="round"/>
+ <path d="M52 130q42-20 84 0l8 94H44z" fill="#e5484d" stroke="#a92f34" stroke-width="4"/>
+ <circle cx="94" cy="84" r="40" fill="#e0a87e"/><path d="M52 70q4-40 42-40t42 40z" fill="#e5484d" stroke="#a92f34" stroke-width="4"/><path d="M128 68h38" stroke="#a92f34" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="80" cy="84" r="5" fill="#2b1d18"/><circle cx="112" cy="84" r="5" fill="#2b1d18"/><path d="M76 100q18 18 38 0" fill="none" stroke="#2b1d18" stroke-width="5" stroke-linecap="round"/>
+ <path d="M58 146q4 44 52 30M134 146q22 22 4 34" fill="none" stroke="#e0a87e" stroke-width="15" stroke-linecap="round"/>
+ <rect x="86" y="166" width="100" height="24" rx="4" fill="#d9a566" stroke="#8a6232" stroke-width="4"/>
+</svg></div>
+<div id="pizza"><svg viewBox="0 0 150 90"><path d="M12 40L40 6h70l28 34z" fill="#c8924f" stroke="#8a6232" stroke-width="4"/><ellipse cx="75" cy="54" rx="66" ry="30" fill="#f2c14e" stroke="#b9742f" stroke-width="7"/><g fill="#d6402f"><circle cx="52" cy="48" r="9"/><circle cx="88" cy="44" r="9"/><circle cx="76" cy="66" r="9"/><circle cx="108" cy="60" r="7"/></g></svg></div>
+<div id="blackout"><svg viewBox="0 0 300 120"><g fill="#fff"><ellipse cx="70" cy="60" rx="38" ry="46"/><ellipse cx="170" cy="60" rx="38" ry="46"/></g><g fill="#111"><circle cx="82" cy="66" r="15"/><circle cx="158" cy="66" r="15"/></g></svg></div>
+<div id="lampo"></div>
+<div id="botto"><svg viewBox="0 0 260 260"><g class="ampolla"><path d="M108 80h44v50l42 80q8 22-18 22H84q-26 0-18-22l42-80z" fill="#dff3ff" stroke="#5a7a99" stroke-width="6"/><path d="M84 176h92l18 36q6 14-12 14H78q-18 0-12-14z" fill="#7dff8a"/><circle cx="112" cy="160" r="8" fill="#7dff8a"/><circle cx="142" cy="144" r="6" fill="#7dff8a"/><rect x="100" y="68" width="60" height="16" rx="6" fill="#5a7a99"/></g>
+ <g class="scoppio"><path d="M130 20l26 58 62-30-30 62 58 26-60 22 28 62-60-30-24 60-24-60-62 30 30-62-60-22 58-26-30-62 62 30z" fill="#ffb02e" stroke="#e5484d" stroke-width="8"/><circle cx="130" cy="136" r="52" fill="#ffe14d"/></g><rect class="pezzo-vola" x="122" y="140" width="14" height="14" rx="3" fill="#dff3ff" style="--x:-150px;--y:-90px"/><rect class="pezzo-vola" x="122" y="140" width="20" height="22" rx="3" fill="#7dff8a" style="--x:-80px;--y:-160px"/><rect class="pezzo-vola" x="122" y="140" width="26" height="14" rx="3" fill="#5a7a99" style="--x:20px;--y:-180px"/><rect class="pezzo-vola" x="122" y="140" width="14" height="22" rx="3" fill="#dff3ff" style="--x:110px;--y:-140px"/><rect class="pezzo-vola" x="122" y="140" width="20" height="14" rx="3" fill="#7dff8a" style="--x:140px;--y:-40px"/><rect class="pezzo-vola" x="122" y="140" width="26" height="22" rx="3" fill="#5a7a99" style="--x:120px;--y:70px"/><rect class="pezzo-vola" x="122" y="140" width="14" height="14" rx="3" fill="#7dff8a" style="--x:-130px;--y:40px"/><rect class="pezzo-vola" x="122" y="140" width="20" height="22" rx="3" fill="#e5484d" style="--x:-40px;--y:-120px"/><rect class="pezzo-vola" x="122" y="140" width="26" height="14" rx="3" fill="#ffe14d" style="--x:70px;--y:-90px"/><rect x="52" y="226" width="156" height="14" rx="4" fill="#8f7a62"/><path d="M70 240v34M190 240v34" stroke="#8f7a62" stroke-width="10"/></svg></div>
+<div id="signora"><svg viewBox="0 0 220 300">
+ <ellipse cx="105" cy="288" rx="90" ry="9" fill="#000" opacity=".18"/>
+ <path d="M178 40L128 262" stroke="#9a6a3a" stroke-width="9" stroke-linecap="round"/>
+ <path d="M108 252q22-16 44 4l8 28q-34 12-64-2z" fill="#e9edf2" stroke="#9aa6b5" stroke-width="3"/>
+ <path d="M70 232v46M112 232v46" stroke="#b9784f" stroke-width="15" stroke-linecap="round"/>
+ <ellipse cx="62" cy="282" rx="20" ry="9" fill="#7a3a8a"/><ellipse cx="122" cy="282" rx="20" ry="9" fill="#7a3a8a"/>
+ <path d="M52 140q39-22 78 0l14 104q-53 16-106 0z" fill="#5a9fd6" stroke="#33719f" stroke-width="4"/>
+ <path d="M68 168h46l8 74q-31 8-62 0z" fill="#fff" stroke="#c9d2dd" stroke-width="3"/>
+ <path d="M60 150q-34 24-22 58" fill="none" stroke="#b9784f" stroke-width="16" stroke-linecap="round"/>
+ <path d="M122 150q34 8 36 -18" fill="none" stroke="#b9784f" stroke-width="16" stroke-linecap="round"/>
+ <circle cx="40" cy="212" r="14" fill="#ffd21f"/><circle cx="160" cy="128" r="14" fill="#ffd21f"/>
+ <circle cx="92" cy="42" r="27" fill="#33211c"/>
+ <circle cx="92" cy="94" r="46" fill="#c8875c"/>
+ <path d="M46 94q-2-52 46-52t46 52q-18-30-46-28t-46 28z" fill="#33211c"/>
+ <path d="M52 66q40-26 80 0" fill="none" stroke="#e5484d" stroke-width="11" stroke-linecap="round"/>
+ <circle cx="76" cy="94" r="6" fill="#2b1d18"/><circle cx="110" cy="94" r="6" fill="#2b1d18"/>
+ <path d="M66 80l18 5M120 80l-18 5" stroke="#2b1d18" stroke-width="4" stroke-linecap="round"/>
+ <path d="M78 117q15-9 30 0" fill="none" stroke="#7a2e2e" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="47" cy="108" r="6" fill="#ffc400"/><circle cx="137" cy="108" r="6" fill="#ffc400"/>
+ <path d="M10 240h52l-7 44h-38z" fill="#e5484d" stroke="#a92f34" stroke-width="3"/><path d="M12 240q24-34 48 0" fill="none" stroke="#a92f34" stroke-width="4"/>
+</svg></div>
 <script>
 /* BLOCCHI_STANDARD_INIZIO */
 const BLOCCHI_DATI={"avanti":{"nome":"Avanti","col":"#4C97FF","el":[{"t":"s","d":"M16 50H82M58 26L82 50L58 74","w":12}]},"su":{"nome":"Su","col":"#4C97FF","rot":-90,"el":[{"t":"s","d":"M16 50H82M58 26L82 50L58 74","w":12}]},"giu":{"nome":"Giù","col":"#4C97FF","rot":90,"el":[{"t":"s","d":"M16 50H82M58 26L82 50L58 74","w":12}]},"destra":{"nome":"Destra","col":"#4C97FF","el":[{"t":"s","d":"M16 50H82M58 26L82 50L58 74","w":12}]},"sinistra":{"nome":"Sinistra","col":"#4C97FF","rot":180,"el":[{"t":"s","d":"M16 50H82M58 26L82 50L58 74","w":12}]},"gira":{"nome":"Gira","col":"#4C97FF","el":[{"t":"s","d":"M20 82V40A23 23 0 0 1 66 40V82","w":12},{"t":"s","d":"M43 64L66 87L89 64","w":12}]},"quando":{"nome":"Quando…","col":"#FFBF00","el":[{"t":"s","d":"M40 56V24a7 7 0 0 1 14 0V50M54 46a7 7 0 0 1 14 0V56M68 52a7 7 0 0 1 14 0V68c0 14-10 22-24 22H52c-10 0-14-5-22-15L18 60a7 7 0 0 1 12-7l10 10","w":7,"c":"#2C2C2C"}]},"aspetta":{"nome":"Aspetta","col":"#FFAB19","el":[{"t":"s","d":"M20 56A30 30 0 1 0 80 56A30 30 0 1 0 20 56Z","w":9},{"t":"s","d":"M50 56V36M40 14H60","w":9}]},"ripeti":{"nome":"Ripeti","col":"#FFAB19","el":[{"t":"s","d":"M12 50H32M24 40L34 50L24 60","w":8,"o":0.45},{"t":"s","d":"M38 50H58M48 40L58 50L48 60","w":8,"o":0.7},{"t":"s","d":"M64 50H84M74 40L84 50L74 60","w":8}]},"sempre":{"nome":"Per sempre","col":"#FFAB19","el":[{"t":"s","d":"M18 40V34a12 12 0 0 1 12-12H80M66 8L82 22L66 36","w":9},{"t":"s","d":"M82 60V66a12 12 0 0 1-12 12H20M34 92L18 78L34 64","w":9}]},"se":{"nome":"Se… altrimenti","col":"#FFAB19","el":[{"t":"s","d":"M50 90V54M50 54L24 20M50 54L76 20M24 38V20H42M58 20H76V38","w":10}]},"parla":{"nome":"Parla","col":"#9966FF","el":[{"t":"s","d":"M16 20H84V64H50L30 86V64H16Z","w":9}]},"pensa":{"nome":"Pensa","col":"#9966FF","el":[{"t":"f","d":"M24 44A16 16 0 1 0 56 44A16 16 0 1 0 24 44Z"},{"t":"f","d":"M47 38A13 13 0 1 0 73 38A13 13 0 1 0 47 38Z"},{"t":"f","d":"M17 40A11 11 0 1 0 39 40A11 11 0 1 0 17 40Z"},{"t":"f","d":"M43 52A13 13 0 1 0 69 52A13 13 0 1 0 43 52Z"},{"t":"f","d":"M24 72A6 6 0 1 0 36 72A6 6 0 1 0 24 72Z"},{"t":"f","d":"M16 84A4 4 0 1 0 24 84A4 4 0 1 0 16 84Z"}]},"vedi":{"nome":"Vedi…","col":"#5CB1D6","el":[{"t":"f","d":"M10 50C26 26 74 26 90 50C74 74 26 74 10 50Z"},{"t":"f","d":"M36 50A14 14 0 1 0 64 50A14 14 0 1 0 36 50Z","c":"bg"},{"t":"f","d":"M44 50A6 6 0 1 0 56 50A6 6 0 1 0 44 50Z"}]},"suona":{"nome":"Suona","col":"#CF63CF","el":[{"t":"s","d":"M14 38H32L54 20V80L32 62H14Z","w":8},{"t":"s","d":"M68 36A20 20 0 0 1 68 64M80 24A38 38 0 0 1 80 76","w":8}]},"ricorda":{"nome":"Ricorda un numero","col":"#FF8C1A","el":[{"t":"s","d":"M24 24H76A10 10 0 0 1 86 34V68A10 10 0 0 1 76 78H24A10 10 0 0 1 14 68V34A10 10 0 0 1 24 24Z","w":8},{"t":"s","d":"M38 51H62M50 39V63","w":8}]},"azione":{"nome":"Prendi, posa, scava…","col":"#0FBD8C","el":[{"t":"f","d":"M34 52H66A4 4 0 0 1 70 56V74A4 4 0 0 1 66 78H34A4 4 0 0 1 30 74V56A4 4 0 0 1 34 52Z"},{"t":"f","d":"M50 16L72 40H58V52H42V40H28Z"}]},"prendi":{"nome":"Prendi","col":"#0FBD8C","el":[{"t":"f","d":"M30 52H70V82H30Z","c":"#e0563c"},{"t":"s","d":"M30 52H70V82H30ZM30 67H70M50 52V67","w":5},{"t":"s","d":"M50 42V12M36 26L50 12L64 26","w":10}]},"posa":{"nome":"Posa","col":"#0FBD8C","el":[{"t":"s","d":"M50 10V40M36 26L50 40L64 26","w":10},{"t":"f","d":"M30 52H70V82H30Z","c":"#e0563c"},{"t":"s","d":"M30 52H70V82H30ZM30 67H70M50 52V67","w":5},{"t":"s","d":"M16 92H84","w":8}]}};
@@ -193,7 +321,7 @@ let completed = (function(){try{return +localStorage.getItem(CHIAVE)||0}catch(e)
 let current = Math.min(completed, 19);   // si riparte dal primo livello non finito
 
 /* ---------- icone dei blocchi ---------- */
-const bucket=c=>`<svg viewBox="0 0 60 60"><path d="M14 22 L18 52 Q30 57 42 52 L46 22Z" fill="#e8eef3" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><ellipse cx="30" cy="22" rx="16" ry="5" fill="${COLORS[c].ball}" stroke="#fff" stroke-width="3"/><path d="M42 24 Q50 34 44 42 Q40 36 42 24Z" fill="${COLORS[c].ball}" stroke="#fff" stroke-width="2"/><path d="M15 21 Q30 4 45 21" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+const bucket=c=>`<svg viewBox="0 0 60 60"><rect x="12" y="20" width="26" height="36" rx="7" fill="${COLORS[c].ball}" stroke="#fff" stroke-width="3"/><rect x="12" y="31" width="26" height="9" fill="#fff"/><rect x="17" y="12" width="16" height="9" rx="2" fill="#cfd6dd" stroke="#fff" stroke-width="2.5"/><rect x="22" y="5" width="9" height="8" rx="2" fill="#2c2c2c" stroke="#fff" stroke-width="2"/><g fill="${COLORS[c].ball}" stroke="#fff" stroke-width="1.5"><circle cx="42" cy="9" r="4"/><circle cx="51" cy="5" r="3.5"/><circle cx="52" cy="16" r="4.5"/><circle cx="44" cy="21" r="3"/></g></svg>`;
 const bulb=c=>`<svg viewBox="0 0 60 60"><path d="M30 6 C17 6 11 16 11 24 C11 32 18 36 20 44 H40 C42 36 49 32 49 24 C49 16 43 6 30 6Z" fill="${COLORS[c].ball}" stroke="#fff" stroke-width="3"/><path d="M22 18 Q26 12 32 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="21" y="45" width="18" height="10" rx="3" fill="#cfd6dd" stroke="#fff" stroke-width="2.5"/></svg>`;
 const ICON = {
   lr:bulb('rossa'), lg:bulb('gialla'), lb:bulb('blu'),
@@ -353,14 +481,51 @@ function robotSVG(st, bp=false, on=false, fx={}){
 /* ---------- scena ---------- */
 const scene=document.getElementById('sceneSvg');
 const MX=500, GROUND=330, START_X=130, END_X=860;
+// il laboratorio è sempre in movimento: ingranaggi, lampade, ampolle, monitor, tubi, rulli
+function vita(){
+  const gira=(d,v)=>`<animateTransform attributeName="transform" type="rotate" from="0" to="${v*360}" dur="${d}s" repeatCount="indefinite"/>`;
+  const batte=(a,v,d,r=0)=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="${r}s" repeatCount="indefinite"/>`;
+  const ruota=(x,y,r,col,d,v)=>{ let s=`<g transform="translate(${x},${y})"><g>${gira(d,v)}`;
+    for(let k=0;k<8;k++) s+=`<rect x="${-r*.16}" y="${-r*1.28}" width="${r*.32}" height="${r*.4}" rx="3" fill="${col}" transform="rotate(${k*45})"/>`;
+    return s+`<circle r="${r}" fill="${col}"/><circle r="${r*.38}" fill="#dfe8f2"/><rect x="${-r*.08}" y="${-r}" width="${r*.16}" height="${r*2}" fill="#dfe8f2" opacity=".5"/></g></g>`; };
+  const ampolla=(x,y,col,rit)=>{ let s=`<g transform="translate(${x},${y})"><path d="M-7 -34h14v14l16 28q4 10-7 10h-32q-11 0-7-10l16-28z" fill="#fff" opacity=".75" stroke="#7f97b3" stroke-width="3"/><path d="M-14 0h28l7 11q1 4-5 4h-32q-6 0-5-4z" fill="${col}"/>`;
+    for(let k=0;k<3;k++) s+=`<circle cx="${-6+k*6}" r="${2.5+k%2}" fill="${col}">${batte('cy','8;-48',1.4+k*.3,rit+k*.35)}${batte('opacity','1;0',1.4+k*.3,rit+k*.35)}</circle>`;
+    return s+'</g>'; };
+  let s='<g id="vita">';
+  // tubo in alto con dentro l'energia che corre
+  s+=`<path d="M0 22H348M652 22H900" stroke="#8fa3bd" stroke-width="14" fill="none"/><path d="M0 22H348M652 22H900" stroke="#7de8ff" stroke-width="5" stroke-dasharray="6 22" fill="none">${batte('stroke-dashoffset','56;0',.8)}</path>`;
+  // lampade che si accendono e si spengono
+  [[190,0],[800,.9]].forEach(([x,r])=>{ s+=`<path d="M${x} 22v30" stroke="#55657d" stroke-width="4"/><path d="M${x-26} 76q26-48 52 0z" fill="#55657d"/><path d="M${x-22} 76L${x-60} 190h120L${x+22} 76z" fill="#fff3a6">${batte('opacity','.5;.08;.5',2.4,r)}</path><circle cx="${x}" cy="77" r="8" fill="#fff3a6">${batte('opacity','1;.3;1',2.4,r)}</circle>`; });
+  // ingranaggi
+  s+=ruota(70,100,30,'#9db0c9',6,1)+ruota(118,132,18,'#b7c6da',3.6,-1)+ruota(744,118,34,'#9db0c9',7,-1)+ruota(796,150,18,'#b7c6da',3.7,1);
+  // mensole con le ampolle che bollono
+  s+=`<rect x="226" y="166" width="110" height="9" rx="3" fill="#8f7a62"/>`+ampolla(250,150,'#ff8f8f',0)+ampolla(308,150,'#7fe39b',.5);
+  s+=`<rect x="662" y="238" width="104" height="9" rx="3" fill="#8f7a62"/>`+ampolla(690,222,'#8fb8ff',.3)+ampolla(740,222,'#ffb86b',.8);
+  // monitor con l'onda che scorre
+  s+=`<rect x="40" y="176" width="130" height="76" rx="8" fill="#33415c"/><rect x="48" y="184" width="114" height="60" rx="4" fill="#0f2a24"/><svg x="48" y="184" width="114" height="60" viewBox="0 0 114 60"><path d="M-60 30q15-28 30 0t30 0 30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#59f0a0" stroke-width="3"><animateTransform attributeName="transform" type="translate" from="0 0" to="60 0" dur="1s" repeatCount="indefinite"/></path></svg>`;
+  // quadro delle lucine
+  s+=`<rect x="780" y="190" width="104" height="66" rx="8" fill="#33415c"/>`;
+  ['#ff5a5a','#ffd23f','#59f0a0','#6fb7ff'].forEach((c,i)=>{ for(let k=0;k<3;k++) s+=`<circle cx="${796+i*24}" cy="${204+k*20}" r="6" fill="${c}">${batte('opacity','1;.15;1',.9+((i*3+k*5)%7)*.23,((i+k)%4)*.2)}</circle>`; });
+  // braccio meccanico che lavora
+  s+=`<g transform="translate(316,22)"><g><animateTransform attributeName="transform" type="rotate" values="18;42;18" dur="3.2s" repeatCount="indefinite"/><rect x="-6" y="0" width="12" height="62" rx="6" fill="#f2a33c"/><g transform="translate(0,58)"><g><animateTransform attributeName="transform" type="rotate" values="-50;-8;-50" dur="1.9s" repeatCount="indefinite"/><rect x="-5" y="0" width="10" height="42" rx="5" fill="#f7bd6b"/><path d="M-9 40l-5 16M9 40l5 16" stroke="#55657d" stroke-width="6" stroke-linecap="round"/></g></g><circle r="9" fill="#55657d"/></g></g>`;
+  // sbuffi di vapore
+  for(let k=0;k<3;k++) s+=`<circle cx="668" r="9" fill="#fff">${batte('cy','340;250',2.4,k*.8)}${batte('opacity','.9;0',2.4,k*.8)}${batte('r','6;18',2.4,k*.8)}</circle>`;
+  // rulli sotto il nastro
+  for(let x=50;x<=950;x+=75) s+=`<g transform="translate(${x},${GROUND+34})"><g>${gira(1.8,1)}<circle r="11" fill="#7d8ea8"/><circle cy="-5" r="3" fill="#dfe8f2"/></g></g>`;
+  return s+'</g>';
+}
+// le lucine sui fianchi della macchina si rincorrono
+function lucine(){ let s=''; for(let k=0;k<7;k++) for(const x of [366,634]) s+=`<circle cx="${x}" cy="${80+k*34}" r="6" fill="#fff2b0"><animate attributeName="opacity" values="1;.2;.2;.2" dur="1s" begin="${k*.14}s" repeatCount="indefinite"/></circle>`; return s; }
 function drawScene(){
   scene.innerHTML=`
    <clipPath id="wc"><rect x="900" y="40" width="100" height="312"/></clipPath><g clip-path="url(#wc)"><rect x="905" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/></g>
    <rect x="0" y="${GROUND+22}" width="1000" height="60" fill="#b9c6d6"/>
    <rect x="20" y="${GROUND}" width="960" height="22" rx="11" fill="#444"/>
    <line id="beltLine" x1="30" y1="${GROUND+11}" x2="970" y2="${GROUND+11}" stroke="#888" stroke-width="6" stroke-dasharray="20 20"/>
+   ${vita()}
    <g id="robot" transform="translate(${START_X},${GROUND})"></g>
    <path d="M350 8 h300 v${GROUND-8} h-300z M382 58 h236 v${GROUND-58} h-236z" fill="#e36b2c" fill-rule="evenodd" stroke="#a8471a" stroke-width="5"/>
+   ${lucine()}
    <g id="lamps"></g>
    <g id="tracker"></g>
    <g id="fx"></g>`;
@@ -658,8 +823,9 @@ async function step(op,path,top,iter){
   }
   drawSlots(path,iter); drawLamps(top); const fast=iter>0;
   await sleep(fast?150:350);
-  if(op){ OPS[op](robotState); SND[op]();
-    if(COLORS[op]) splash(COLORS[op].ball); else if(!op.startsWith('l')) sparks(GROUND-40-(robotState.stack.length*60));
+  if(op&&COLORS[op]) await spruzza(COLORS[op].ball,()=>{ OPS[op](robotState); renderRobot(); });
+  else if(op){ OPS[op](robotState); SND[op]();
+    if(!op.startsWith('l')) sparks(GROUND-40-(robotState.stack.length*60));
     renderRobot(); }
   else tone(200,.15,'sine',.08);
   await sleep(fast?350:650);
@@ -672,6 +838,28 @@ async function execItem(it,i){
     for(let j=0;j<arr.length;j++) await step(arr[j],`${i}.${b}.${j}`,i);
   }
   else await step(it,String(i),i);
+}
+async function spruzza(c,colora){
+  const fx=document.getElementById('fx'), r=document.getElementById('robot'), bb=r.getBBox();
+  const y=bb.height>60 ? GROUND+bb.y*1.2+48 : GROUND-28, x=MX+150;
+  fx.innerHTML=`<g id="nebbia"></g><g id="lattina" transform="translate(${x+160},${y})"><path d="M10 -34V-600" stroke="#f2a33c" stroke-width="12"/><rect x="-4" y="-6" width="52" height="84" rx="12" fill="${c}" stroke="#2c2c2c" stroke-width="4"/><rect x="-4" y="22" width="52" height="20" fill="#fff"/><rect x="6" y="-22" width="32" height="18" rx="4" fill="#cfd6dd" stroke="#2c2c2c" stroke-width="4"/><rect x="0" y="-34" width="18" height="14" rx="3" fill="#2c2c2c"/></g>`;
+  const lat=fx.querySelector('#lattina'), neb=fx.querySelector('#nebbia');
+  await tween(160,0,260,d=>lat.setAttribute('transform',`translate(${x+d},${y})`));
+  await tween(0,1,600,k=>lat.setAttribute('transform',`translate(${x},${y+Math.sin(k*18)*9})`));
+  lat.setAttribute('transform',`translate(${x},${y})`); rumore('spruzzo');
+  let colorato=false;
+  await tween(0,1,1700,k=>{
+    let s='';
+    for(let i=0;i<6;i++){ const f=Math.random(), px=x-(x-MX+20)*f+(Math.random()-.5)*20, py=y-27+(Math.random()-.5)*110*f+f*22;
+      s+=`<circle cx="${px}" cy="${py}" r="${3+f*9+Math.random()*3}" fill="${c}" opacity="${.85-f*.35}"/>`; }
+    neb.insertAdjacentHTML('beforeend',s);
+    while(neb.childNodes.length>90) neb.firstChild.remove();
+    if(!colorato&&k>.45){ colorato=true; colora(); }
+  });
+  if(!colorato) colora();
+  await tween(1,0,300,o=>neb.setAttribute('opacity',o));
+  await tween(0,200,220,d=>lat.setAttribute('transform',`translate(${x+d},${y})`));
+  fx.innerHTML='';
 }
 const R=(on,rot,fx)=>renderRobot(on,rot,fx);
 function stars(x,y,show){
@@ -842,6 +1030,161 @@ if(ERR.length){
   document.body.innerHTML=`<div style="color:#fff;font:18px system-ui;padding:30px"><h2>Gioco bloccato: i colori dei livelli non sono coerenti</h2><p>${ERR.join('<br>')}</p><p>Correggi la lista LEVELS e ricarica.</p></div>`;
   console.error(ERR);
 } else startLevel();
+
+/* ---------- voci, musica, tutorial, aiuto con la luce, passanti ---------- */
+const FRASI={
+ demo1:'Guarda! Adesso ti faccio vedere come si fa.',
+ demo2:'Prendo il corpo e lo metto nella macchina.',
+ demo3:'Poi prendo la testa e la metto dopo.',
+ demo4:'Adesso premo la bandiera verde!',
+ prova1:'Adesso tocca a te, ti aiuto io.',
+ prova_corpo:'Trascina il corpo nel posto che brilla.',
+ prova_testa:'Adesso trascina la testa nel posto che brilla.',
+ prova_antenna:'Adesso trascina la antenna nel posto che brilla.',
+ prova_via:'Premi la bandiera verde!',
+ solo:'Bravo! Adesso fai tutto da solo.',
+ ein1:'Coraggio scienziato! Il mondo aspetta la tua invenzione!',
+ ein2:'Coraggio scienziato! Il mondo aspetta il tuo robot!',
+ pul1:'Devo fare le pulizie! Le tue ricerche possono aspettare, scienziato dei miei stivali!',
+ pul2:'Sto facendo le pulizie! Le tue ricerche possono aspettare, scienziato pazzo!',
+ notte:'È ora di andare a dormire, scienziato. Sono stanco!',
+ mattino:'Ecco un\'altra mattinata di duro lavoro, scienziato!',
+ pul3:'Ancora qui a lavorare? Ma quando ti prendi una vacanza, scienziato pazzo?',
+ piz1:'Consegna a domicilio! Pizza per lo scienziato affamato!',
+ piz2:'Evviva, la pizza! Il robot può aspettare.',
+ bui1:'Ops! Ho staccato la spina per passare l\'aspirapolvere!',
+ bui2:'La mia invenzione! Riaccendi subito la luce!',
+ bot1:'Ops! Il mio esperimento è esploso!'
+};
+let VOCI={}, muto=false, demo=false, partito=false, vocePlaying=null, ultimoClic=performance.now();
+try{ muto=localStorage.getItem('robot-muto')==='1'; }catch(e){}
+fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
+const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
+const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), spruzzo:new Audio('suoni/spruzzo.mp3')};
+function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
+// dice una frase registrata; senza file resta zitto (mai la voce del browser)
+function voce(k){ return new Promise(res=>{
+  const f=VOCI[FRASI[k]];
+  if(!f||muto){ setTimeout(res, muto?1600:2200); return; }
+  if(vocePlaying) vocePlaying.pause();
+  const a=new Audio('voci/'+f); vocePlaying=a; musica.volume=.07;
+  const fine=()=>{ if(vocePlaying===a){ vocePlaying=null; musica.volume=.22; } res(); };
+  a.onended=fine; a.onerror=fine; a.onpause=fine; a.play().catch(fine);
+}); }
+function applicaMuto(){
+  document.querySelector('#musica .onde').style.display=muto?'none':'';
+  document.querySelector('#musica .no').style.display=muto?'':'none';
+  if(muto){ musica.pause(); if(vocePlaying) vocePlaying.pause(); if(AC) AC.suspend(); }
+  else { if(AC) AC.resume(); if(partito) musica.play().catch(()=>{}); }
+}
+document.getElementById('musica').onclick=()=>{ muto=!muto; try{localStorage.setItem('robot-muto',muto?'1':'0')}catch(e){} applicaMuto(); };
+document.getElementById('casa').onclick=()=>{ location.href='https://valerioquatrano.github.io/giochi-junior/'; };
+document.querySelector('#einstein img').src=LOGO;
+['pointerdown','pointerup'].forEach(n=>window.addEventListener(n,()=>{ultimoClic=performance.now();},true));
+
+// la luce sta solo sulla cosa da toccare adesso
+function daIlluminare(){
+  if(!partito) return [document.getElementById('via')];
+  if(demo||running) return [];
+  if(document.getElementById('overlay').style.display==='flex') return [document.getElementById('next')];
+  const h=defaultHand(); return (h.tap?[h.tap]:[h.from,h.to]).map(s=>document.querySelector(s)).filter(Boolean);
+}
+function luce(){
+  const fermo=performance.now()-ultimoClic;
+  const guidato=partito&&current===1&&completed<2, unico=!partito||document.getElementById('overlay').style.display==='flex';
+  const forte=fermo>20000, accesa=forte||guidato||unico||fermo>10000;
+  const el=accesa?daIlluminare():[];
+  document.querySelectorAll('.luce,.luce-forte').forEach(e=>{ if(!el.includes(e)||e.classList.contains('luce-forte')!==forte) e.classList.remove('luce','luce-forte'); });
+  el.forEach(e=>e.classList.add(forte?'luce-forte':'luce'));
+}
+setInterval(luce,250);
+
+// primo livello: lo fa il gioco, il bambino guarda
+async function vola(tipo,posto){
+  const a=document.querySelector(`#palette .block[data-type="${tipo}"]`).getBoundingClientRect(), s=document.querySelector(`.slot[data-i="${posto}"]`).getBoundingClientRect();
+  const g=makeBlock(tipo); g.id='ghost'; document.body.appendChild(g);
+  await tween(0,1,1100,k=>{ g.style.left=(a.left+a.width/2+(s.left+s.width/2-a.left-a.width/2)*k)+'px'; g.style.top=(a.top+a.height/2+(s.top+s.height/2-a.top-a.height/2)*k)+'px'; });
+  g.remove(); program[posto]=tipo; SND.drop(); drawSlots();
+}
+async function dimostra(){
+  demo=true; document.body.style.pointerEvents='none'; document.getElementById('musica').style.pointerEvents='auto'; document.getElementById('casa').style.pointerEvents='auto';
+  hideHand(); await voce('demo1'); await voce('demo2'); await vola('corpo',0); await voce('demo3'); await vola('testa',1); await voce('demo4');
+  goBtn.classList.add('luce-forte'); await sleep(900); goBtn.classList.remove('luce-forte');
+  document.body.style.pointerEvents=''; demo=false; ultimoClic=performance.now(); await goBtn.onclick();
+}
+// secondo livello: dice esattamente cosa fare, un passo alla volta
+let passoDetto='', dettoAlle=0;
+async function guida(){
+  if(demo||running||!partito||current!==1||completed>=2||document.getElementById('overlay').style.display==='flex') return;
+  if(vocePlaying) return;
+  const h=defaultHand(), k=h.from?'prova_'+h.from.match(/data-type="(\w+)"/)[1]:'prova_via';
+  const ora=performance.now(), dopo=ora-ultimoClic>20000&&ora-dettoAlle>20000;
+  if(k!==passoDetto||dopo){ passoDetto=k; dettoAlle=ora; if(FRASI[k]) await voce(k); }
+}
+setInterval(guida,600);
+let livelloVisto=-1;
+setInterval(()=>{ if(!partito||current===livelloVisto) return; livelloVisto=current;
+  if(current===1&&completed<2){ passoDetto=''; voce('prova1'); }
+  if(current===2&&completed<3) voce('solo');
+},200);
+
+// ogni tanto sbuca Einstein, ogni tanto passa la signora delle pulizie
+let turno=0;
+async function passante(){
+  if(!partito||demo||running||drag||vocePlaying||current<2||document.getElementById('overlay').style.display==='flex') return false;
+  turno++;
+  if(current>=5&&turno%3===0){ await esperimento(); return true; }
+  if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await voce(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
+  else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await voce(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
+  return true;
+}
+let prossimo=performance.now()+30000;
+setInterval(async()=>{ if(performance.now()<prossimo) return; prossimo=Infinity; const fatto=await passante(); prossimo=performance.now()+(fatto?55000+Math.random()*25000:5000); },1000);
+
+// dopo il quinto robot: si va a dormire, poi un altro giorno col caffè
+const russa=new Audio('suoni/russa.mp3');
+async function notte(){
+  demo=true; hideHand(); const n=document.getElementById('notte'); n.className=''; n.style.display='block';
+  await sleep(900); await voce('notte'); n.classList.add('vaaletto'); await sleep(3100);
+  n.classList.add('spento'); await sleep(900); n.classList.add('dorme'); if(!muto){ russa.volume=.6; russa.play().catch(()=>{}); }
+  await sleep(4200); russa.pause(); n.style.display='none';
+}
+async function mattino(){
+  document.getElementById('caffe').style.display='block'; await sleep(500); await voce('mattino'); await sleep(900);
+  const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2600); await voce('pul3'); await sleep(2500); s.classList.remove('passa');
+  demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
+}
+const avantiNormale=document.getElementById('next').onclick;
+async function pizza(){
+  demo=true; const f=document.getElementById('fattorino'); f.classList.add('dentro'); await sleep(2100); await voce('piz1');
+  document.getElementById('caffe').style.display='none'; document.getElementById('pizza').style.display='block'; rumore('sbuca');
+  const e=document.getElementById('einstein'); e.classList.add('su'); await sleep(500); await voce('piz2'); await sleep(500); e.classList.remove('su');
+  f.classList.remove('dentro'); await sleep(2100); demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
+}
+async function blackout(){
+  demo=true; const n=document.getElementById('blackout'), l=document.getElementById('lampo'); rumore('stacca'); n.style.display='flex';
+  await sleep(1200); await voce('bui1'); await voce('bui2'); await sleep(300);
+  n.style.display='none'; l.style.opacity=.85; rumore('sbuca'); await sleep(350); l.style.opacity=0;
+  demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
+}
+async function esperimento(){
+  const b=document.getElementById('botto'); b.className=''; b.style.display='block'; await sleep(1600);
+  b.classList.add('boom'); rumore('boom'); await sleep(900); await voce('bot1'); await sleep(500); b.style.display='none';
+}
+document.getElementById('next').onclick=async()=>{
+  const scena={4:'notte',9:'pizza',14:'blackout'}[current];
+  if(!scena){ document.getElementById('pizza').style.display='none'; return avantiNormale(); }
+  if(demo) return;
+  document.getElementById('pizza').style.display='none';
+  demo=true; document.getElementById('overlay').style.display='none';
+  if(scena==='notte'){ await notte(); avantiNormale(); await mattino(); }
+  else { avantiNormale(); await (scena==='pizza'?pizza():blackout()); }
+};
+document.getElementById('via').onclick=()=>{
+  ac(); partito=true; ultimoClic=performance.now(); document.getElementById('inizio').style.display='none'; applicaMuto();
+  if(current===0&&completed===0) setTimeout(dimostra,300); else livelloVisto=-1;
+};
+applicaMuto();
 </script>
 </body>
 </html>
