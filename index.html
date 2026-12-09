@@ -534,7 +534,7 @@ function drawScene(){
    <g id="ugelli">${ugelli()}</g>
    <g id="lamps"></g>
    <g id="tracker"></g>
-   <g id="fx"></g>`;
+   <g id="fx"></g><g id="ladro"></g>`;
   drawLamps(-1);
 }
 let trials=[null], done=[];
@@ -926,20 +926,51 @@ function winTune(finale){
   const a=rumori[finale?'festa':'vittoria'];
   musica.volume=.05; a.onended=a.onpause=()=>{ musica.volume=.22; }; rumore(finale?'festa':'vittoria');
 }
+// ogni tanto, raramente, dopo un robot riuscito passa il ladro: lo mette nel sacco e se lo porta via
+let senzaLadro=0;
+const LADRO=`<ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.2)"/>
+ <path d="M-20 -4v-62h17v62zM4 -4v-62h17v62z" fill="#2c2c2c"/><ellipse cx="-17" cy="-3" rx="17" ry="8" fill="#111"/><ellipse cx="9" cy="-3" rx="17" ry="8" fill="#111"/>
+ <rect x="-33" y="-146" width="66" height="86" rx="24" fill="#fff" stroke="#2c2c2c" stroke-width="4"/><path d="M-32 -126h64M-33 -104h66M-32 -82h64" stroke="#2c2c2c" stroke-width="11"/>
+ <circle cx="0" cy="-176" r="32" fill="#ffd9b3" stroke="#2c2c2c" stroke-width="4"/><path d="M-32 -186h64v18h-64z" fill="#2c2c2c"/>
+ <circle cx="-13" cy="-177" r="6" fill="#fff"/><circle cx="9" cy="-177" r="6" fill="#fff"/><circle cx="-15" cy="-177" r="3" fill="#111"/><circle cx="7" cy="-177" r="3" fill="#111"/>
+ <path d="M-14 -157q12 11 26 -2" fill="none" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/><path d="M-32 -190q2 -36 32 -36t32 36z" fill="#3d4a63" stroke="#2c2c2c" stroke-width="4"/>
+ <path d="M-28 -130q-26 6 -30 28" fill="none" stroke="#2c2c2c" stroke-width="13" stroke-linecap="round"/><circle cx="-58" cy="-101" r="9" fill="#ffd9b3" stroke="#2c2c2c" stroke-width="3"/>`;
+const SACCO=`<path d="M-100 0q-8 -150 40 -205l-14 -30q36 14 74 0t74 0l-14 30q48 55 40 205q-100 16 -200 0z" fill="#b98a52" stroke="#6e4c25" stroke-width="6" stroke-linejoin="round"/><path d="M-62 -204h124" stroke="#6e4c25" stroke-width="11" stroke-linecap="round"/><path d="M-70 -50l30 -12M44 -120l26 10M-20 -22h36" stroke="#6e4c25" stroke-width="5" stroke-linecap="round"/>`;
+async function ruba(){
+  const g=document.getElementById('ladro'), r=document.getElementById('robot'), x=robotX;
+  g.innerHTML=`<g id="sacco"></g><g id="uomo">${LADRO}</g>`;
+  const u=g.querySelector('#uomo'), s=g.querySelector('#sacco');
+  const sta=px=>u.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/18))*10})`);
+  const metti=(px,py,k)=>s.setAttribute('transform',`translate(${px},${py}) scale(${k})`);
+  rumore('ladro');
+  await tween(1100,x+140,1600,sta);
+  await voce('ladro1');
+  s.innerHTML=SACCO; metti(x+80,GROUND-100,.2);
+  await tween(0,1,500,k=>metti(x+80-80*k,GROUND-100-220*k,.2+.85*k));     // il sacco sale sopra il robot
+  await tween(0,1,500,k=>metti(x,GROUND-320+320*k,1.05));                  // e cala su di lui
+  r.innerHTML=''; rumore('sbuca');
+  for(let i=0;i<3;i++) await tween(0,1,220,k=>metti(x,GROUND,1.05-.12*Math.sin(k*Math.PI)));
+  await tween(0,1,400,k=>metti(x+75*k,GROUND-40*k,1.05-.55*k));            // se lo carica
+  await tween(x+140,1180,1800,px=>{ sta(px); metti(px-65,GROUND-40,.5); });
+  g.innerHTML='';
+}
 async function win(){
   renderRobot(true); await voce('bene_'+tipoLivello(L_()));      // perche ha funzionato
   winTune(!!L_().final);
   for(let k=0;k<3;k++){ await tween(0,-25,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);});
                         await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
   await sleep(400);
+  senzaLadro++;
+  const rubato=!L_().final&&current>=3&&(senzaLadro>=8||(senzaLadro>=4&&Math.random()<.35));
+  if(rubato){ senzaLadro=0; await sleep(3500); await ruba(); }      // prima finisce la musichetta
   completed=Math.max(completed,current+1); try{localStorage.setItem(CHIAVE,completed)}catch(e){}
-  showLab();
+  showLab(rubato);
 }
 
 /* ---------- laboratorio (premio) ---------- */
 const doneRobots=[];
-function showLab(){
-  doneRobots[current]=targetState(L_(),L_().cond);
+function showLab(rubato){
+  doneRobots[current]=rubato?null:targetState(L_(),L_().cond);     // se il ladro lo ha preso, quel posto resta vuoto
   const fin=!!L_().final;
   const L=document.getElementById('labSvg'); L.setAttribute('viewBox','0 0 900 460');
   let s=`
@@ -1040,6 +1071,7 @@ const FRASI={
  bui1:'Ops! Ho staccato la spina per passare l\'aspirapolvere!',
  bui2:'La mia invenzione! Riaccendi subito la luce!',
  bot1:'Ops! Il mio esperimento è esploso!',
+ ladro1:'Che bel robot! Adesso me lo prendo!',
  aiuto_guarda:'Ti aiuto io. Guarda il disegno blu.',
  aiuto_ripeti:'Ripeti rifà le luci dentro. Il numero dice quante volte.',
  aiuto_se:'Se la prima luce è rossa, usa la riga sopra. Altrimenti quella sotto.',
@@ -1072,7 +1104,7 @@ let VOCI={}, muto=false, demo=false, partito=false, vocePlaying=null, ultimoClic
 try{ muto=localStorage.getItem('robot-muto')==='1'; }catch(e){}
 fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
 const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
-const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3')};
+const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3'), ladro:new Audio('suoni/ladro.mp3')};
 function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
 // dice una frase registrata; senza file resta zitto (mai la voce del browser)
 function voce(k){ return new Promise(res=>{
