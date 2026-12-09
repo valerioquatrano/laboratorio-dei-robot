@@ -21,8 +21,8 @@
   #palette .block{width:70px;height:70px;border-radius:13px}
   #palette .block svg{width:52px;height:52px}
   #machinePanel{flex:1;justify-content:center;background:#e36b2c;gap:8px}
-  .block{width:96px;height:96px;border-radius:16px;background:#8e5cd9;border:4px solid #fff;display:flex;align-items:center;justify-content:center;
-    cursor:grab;box-shadow:0 5px 0 #4b2a85;touch-action:none;transition:transform .1s}
+  .block{width:96px;height:96px;border-radius:16px;background:#0FBD8C;border:4px solid #fff;display:flex;align-items:center;justify-content:center;
+    cursor:grab;box-shadow:0 5px 0 #0a8562;touch-action:none;transition:transform .1s}
   .block:hover{transform:scale(1.06)}
   .block svg{width:72px;height:72px;pointer-events:none}
   .slot{width:110px;height:110px;border-radius:18px;border:5px dashed #fff;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;position:relative}
@@ -31,7 +31,7 @@
   .slot.small .block svg{width:54px;height:54px}
   .slot.active{border-style:solid;border-color:#ffe14d;box-shadow:0 0 22px #ffe14d}
   .slot.over{background:rgba(255,255,255,.35)}
-  .slot .block{box-shadow:0 4px 0 #4b2a85}
+  .slot .block{box-shadow:0 4px 0 #0a8562}
   .repBox{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;background:#FFAB19;border:4px solid #fff;box-shadow:0 5px 0 #a8661a}
   .repBox.active{box-shadow:0 0 22px #ffe14d}
   .repBox.over{background:#ffd27a}
@@ -44,8 +44,8 @@
   .count span{display:flex;flex-wrap:wrap;width:48px;justify-content:center;gap:3px;margin-top:4px}
   .count i{width:11px;height:11px;border-radius:50%;background:#FFAB19;opacity:.45}
   .count i.on{opacity:1;background:#2fa84f}
-  .seBox{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:18px;background:#FFAB19;border:4px solid #fff;box-shadow:0 5px 0 #17756b}
-  .seBox.over{background:#6fd9cc}
+  .seBox{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:18px;background:#FFAB19;border:4px solid #fff;box-shadow:0 5px 0 #a8661a}
+  .seBox.over{background:#ffd27a}
   .block[data-type="se"]{background:#FFAB19;box-shadow:0 5px 0 #a8661a}
   .seBox>.block{width:64px;height:64px;box-shadow:none;border-width:3px}
   .seBox>.block svg{width:46px;height:46px}
@@ -56,13 +56,13 @@
   .seRow .slot.small{width:56px;height:56px;border-width:3px}
   .seRow .slot.small .block{width:48px;height:48px;border-width:3px}
   .seRow .slot.small .block svg{width:36px;height:36px}
-  .starBox{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:18px;background:#ffe9a8;border:4px dashed #ffc928}
+  .starBox{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:18px;background:#FF6680;border:4px solid #fff}
   .starBox.active{box-shadow:0 0 22px #ffe14d}
-  .starIcon{background:#f5b800;border-radius:12px;padding:4px}
+  .starIcon{background:#FF6680;border-radius:12px;padding:4px}
   .starIcon svg{width:40px;height:40px;display:block}
-  .eq{font:900 30px system-ui;color:#a8661a}
+  .eq{font:900 30px system-ui;color:#fff}
   .vsep{width:4px;align-self:stretch;margin:6px 4px;border-radius:2px;background:rgba(255,255,255,.5)}
-  .block[data-type="star"]{background:#f5b800;box-shadow:0 5px 0 #b8860b}
+  .block[data-type="star"]{background:#FF6680;box-shadow:0 5px 0 #b03a52}
   .arrowSep{width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:22px solid #fff;opacity:.8}
   #go{width:130px;justify-content:center;cursor:pointer;background:#2fa84f}
   #go svg{width:90px;height:90px}
@@ -200,12 +200,12 @@ const ICON = {
   se:BLOCCHI.svg('se'),
   ifyes:`<svg viewBox="0 0 60 60"><circle cx="26" cy="30" r="16" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><circle cx="44" cy="44" r="12" fill="#2fa84f" stroke="#fff" stroke-width="3"/><path d="M38 44 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   ifno:`<svg viewBox="0 0 60 60"><circle cx="26" cy="30" r="16" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><circle cx="44" cy="44" r="12" fill="#d33" stroke="#fff" stroke-width="3"/><path d="M39 39 l10 10 M49 39 l-10 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
-  star:`<svg viewBox="0 0 60 60"><path d="M30 5 L37 22 L55 23 L41 35 L46 53 L30 43 L14 53 L19 35 L5 23 L23 22Z" fill="#fff" stroke="#b8860b" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  star:`<svg viewBox="0 0 60 60"><path d="M30 5 L37 22 L55 23 L41 35 L46 53 L30 43 L14 53 L19 35 L5 23 L23 22Z" fill="#fff" stroke="#b03a52" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
   ripeti:BLOCCHI.svg('ripeti'),
-  corpo:`<svg viewBox="0 0 60 60"><rect x="4" y="18" width="11" height="24" rx="5.5" fill="#7cc2b6" stroke="#fff" stroke-width="2.5" transform="rotate(12 9 18)"/><rect x="45" y="18" width="11" height="24" rx="5.5" fill="#7cc2b6" stroke="#fff" stroke-width="2.5" transform="rotate(-12 51 18)"/><rect x="12" y="10" width="36" height="42" rx="11" fill="#9ed9cf" stroke="#fff" stroke-width="3"/><rect x="19" y="19" width="22" height="17" rx="4" fill="#f6eed8"/><rect x="22" y="23" width="4.5" height="4.5" fill="#ff6b6b"/><rect x="28" y="23" width="4.5" height="4.5" fill="#ffd34d"/><rect x="34" y="23" width="4.5" height="4.5" fill="#5bb8ff"/></svg>`,
+  corpo:`<svg viewBox="0 0 60 60"><rect x="4" y="18" width="11" height="24" rx="5.5" fill="#fff" transform="rotate(12 9 18)"/><rect x="45" y="18" width="11" height="24" rx="5.5" fill="#fff" transform="rotate(-12 51 18)"/><rect x="13" y="10" width="34" height="42" rx="11" fill="#fff"/><rect x="19" y="20" width="22" height="16" rx="4" fill="#0FBD8C"/></svg>`,
   rossa:bucket('rossa'), gialla:bucket('gialla'), blu:bucket('blu'),
-  testa:`<svg viewBox="0 0 60 60"><circle cx="7" cy="31" r="6" fill="#7cc2b6" stroke="#fff" stroke-width="2"/><circle cx="53" cy="31" r="6" fill="#7cc2b6" stroke="#fff" stroke-width="2"/><rect x="7" y="12" width="46" height="38" rx="14" fill="#b3e6dc" stroke="#fff" stroke-width="3"/><ellipse cx="22" cy="30" rx="6" ry="7" fill="#2b2433"/><ellipse cx="38" cy="30" rx="6" ry="7" fill="#2b2433"/><circle cx="24" cy="27" r="2.2" fill="#fff"/><circle cx="40" cy="27" r="2.2" fill="#fff"/><path d="M26 41 Q30 45 34 41" fill="none" stroke="#2b2433" stroke-width="2" stroke-linecap="round"/><ellipse cx="15" cy="39" rx="3.5" ry="2" fill="#ff9aa8"/><ellipse cx="45" cy="39" rx="3.5" ry="2" fill="#ff9aa8"/></svg>`,
-  antenna:`<svg viewBox="0 0 60 60"><line x1="30" y1="54" x2="30" y2="18" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="13" r="9" fill="#ff4d4d" stroke="#fff" stroke-width="3"/></svg>`,
+  testa:`<svg viewBox="0 0 60 60"><circle cx="7" cy="31" r="6" fill="#fff"/><circle cx="53" cy="31" r="6" fill="#fff"/><rect x="8" y="12" width="44" height="38" rx="14" fill="#fff"/><ellipse cx="22" cy="29" rx="5.5" ry="6.5" fill="#0FBD8C"/><ellipse cx="38" cy="29" rx="5.5" ry="6.5" fill="#0FBD8C"/><path d="M24 40 Q30 46 36 40" fill="none" stroke="#0FBD8C" stroke-width="3" stroke-linecap="round"/></svg>`,
+  antenna:`<svg viewBox="0 0 60 60"><line x1="30" y1="52" x2="30" y2="20" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="15" r="10" fill="#fff"/><rect x="18" y="50" width="24" height="7" rx="3.5" fill="#fff"/></svg>`,
 };
 
 /* ---------- suoni (nessun file esterno) ---------- */
