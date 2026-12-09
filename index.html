@@ -740,8 +740,8 @@ function onUp(e){
 }
 
 /* ---------- manina che mostra cosa fare ---------- */
-const hand=document.getElementById('hand'); let handTimer=null;
-function hideHand(){ hand.style.display='none'; clearTimeout(handTimer); }
+const hand=document.getElementById('hand'); let handTimer=null, giroMano=0;
+function hideHand(){ giroMano++; hand.style.display='none'; clearTimeout(handTimer); }
 // la manina confronta il programma con la soluzione e suggerisce il PRIMO passo giusto
 function defaultHand(){
   if(L_().star) for(let j=0;j<starDef.length;j++){ const w=L_().star[j]||null;
@@ -763,25 +763,26 @@ function defaultHand(){
   return {tap:'#go'};
 }
 async function showHand(fromButton){
-  hideHand(); let H=L_().hand; if(!H && !fromButton) return; if(fromButton) H=defaultHand();
+  if(demo&&!fromButton) return;          // nel tutorial la mano la muove solo il tutorial
+  hideHand(); const giro=giroMano; let H=L_().hand; if(!H && !fromButton) return; if(fromButton) H=defaultHand();
   if(fromButton && L_().base){            // fa lampeggiare i gruppi sul foglio blu
     document.querySelectorAll('#bpSvg .grp').forEach(r=>r.animate([{opacity:1},{opacity:.1},{opacity:1}],{duration:500,iterations:3}));
   }
   if(H.tap){
     const el=document.querySelector(H.tap); if(!el) return; const b=el.getBoundingClientRect();
     hand.style.display='block'; hand.style.left=(b.left+b.width/2-10)+'px';
-    for(let k=0;k<3 && hand.style.display==='block';k++){ await tween(0,1,500,t=>hand.style.top=(b.top+b.height/2-10+14*Math.sin(t*Math.PI))+'px'); }
-    hideHand(); return;
+    for(let k=0;k<3 && giro===giroMano;k++){ await tween(0,1,500,t=>hand.style.top=(b.top+b.height/2-10+14*Math.sin(t*Math.PI))+'px'); }
+    if(giro===giroMano) hideHand(); return;
   }
   const from=document.querySelector(H.from), to=document.querySelector(H.to);
   if(!from||!to) return;
   const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
   hand.style.display='block';
-  for(let k=0;k<2 && hand.style.display==='block';k++){
+  for(let k=0;k<2 && giro===giroMano;k++){
     await tween(0,1,1100,t=>{ hand.style.left=(a.left+a.width/2+(b.left-a.left)*t-10)+'px'; hand.style.top=(a.top+a.height/2+(b.top-a.top)*t-10)+'px'; });
     await sleep(400);
   }
-  hideHand();
+  if(giro===giroMano) hideHand();
 }
 document.getElementById('helpBtn').onclick=()=>{ac();showHand(true);};
 
@@ -1144,18 +1145,29 @@ function luce(){
 setInterval(luce,250);
 
 // primo livello: lo fa il gioco, il bambino guarda
+const centro=el=>{ const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
+function manoA(x,y){ hand.style.display='block'; hand.style.left=(x-10)+'px'; hand.style.top=(y-10)+'px'; }
+async function manoVerso(x,y,ms){ const x0=parseFloat(hand.style.left)+10, y0=parseFloat(hand.style.top)+10; await tween(0,1,ms,k=>manoA(x0+(x-x0)*k,y0+(y-y0)*k)); }
 async function vola(tipo,posto){
-  const a=document.querySelector(`#palette .block[data-type="${tipo}"]`).getBoundingClientRect(), s=document.querySelector(`.slot[data-i="${posto}"]`).getBoundingClientRect();
-  const g=makeBlock(tipo); g.id='ghost'; document.body.appendChild(g);
-  await tween(0,1,1100,k=>{ g.style.left=(a.left+a.width/2+(s.left+s.width/2-a.left-a.width/2)*k)+'px'; g.style.top=(a.top+a.height/2+(s.top+s.height/2-a.top-a.height/2)*k)+'px'; });
+  const blocco=document.querySelector(`#palette .block[data-type="${tipo}"]`), casella=document.querySelector(`.slot[data-i="${posto}"]`);
+  await manoVerso(...centro(blocco),400);
+  const [ax,ay]=centro(blocco), [bx,by]=centro(casella), g=makeBlock(tipo); g.id='ghost'; document.body.appendChild(g);
+  await tween(0,1,1100,k=>{ const x=ax+(bx-ax)*k, y=ay+(by-ay)*k; g.style.left=x+'px'; g.style.top=y+'px'; manoA(x,y); });
   g.remove(); program[posto]=tipo; SND.drop(); drawSlots();
 }
 async function dimostra(){
   demo=true; document.body.style.pointerEvents='none'; document.getElementById('musica').style.pointerEvents='auto'; document.getElementById('casa').style.pointerEvents='auto';
-  hideHand(); await voce('demo1'); await voce('demo2'); await vola('corpo',0); await voce('demo3'); await vola('testa',1); await voce('demo4');
-  goBtn.classList.add('luce-forte'); await sleep(900); goBtn.classList.remove('luce-forte');
-  document.body.style.pointerEvents=''; demo=false; ultimoClic=performance.now(); await goBtn.onclick();
+  // la mano si vede per tutto il tutorial: porta il corpo, la testa e preme la bandiera
+  hideHand(); manoA(...centro(document.querySelector('#palette .block[data-type="corpo"]')));
+  await voce('demo1'); await voce('demo2'); await vola('corpo',0); await voce('demo3'); await vola('testa',1); await voce('demo4');
+  goBtn.classList.add('luce-forte'); const [fx,fy]=centro(goBtn); await manoVerso(fx,fy,700);
+  for(let i=0;i<2;i++){ await manoVerso(fx,fy+18,200); tone(500,.08,'sine',.12); await manoVerso(fx,fy,200); }
+  goBtn.classList.remove('luce-forte');
+  document.body.style.pointerEvents=''; demo=false; ultimoClic=performance.now();
+  const corsa=goBtn.onclick(); manoA(fx,fy); const giro=giroMano; setTimeout(()=>{ if(giro===giroMano) hideHand(); },800); await corsa;
 }
+// secondo livello: la mano resta li a mostrare il passo finche il bambino non lo fa
+setInterval(()=>{ if(partito&&current===1&&completed<2&&!demo&&!running&&!drag&&!coperto()&&hand.style.display!=='block') showHand(true); },100);
 // secondo livello: dice esattamente cosa fare, un passo alla volta
 let passoDetto='', dettoAlle=0;
 async function guida(){
