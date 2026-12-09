@@ -87,6 +87,11 @@
 
   /* luce sul passo di adesso: leggera, forte dopo 20 secondi (stesse regole degli esercizi) */
   .luce{animation:luce 1.3s ease-in-out infinite !important}
+  #intro{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#101830;z-index:90}
+  #introQuadro{width:min(96vw,170vh)} #introQuadro svg{width:100%;height:auto;display:block;border-radius:18px;border:8px solid #fff;box-sizing:border-box}
+  #introQuadro.entra{animation:entra .7s ease-out} @keyframes entra{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+  #salta{position:absolute;right:18px;bottom:18px;width:72px;height:72px;border-radius:50%;background:#2fa84f;border:5px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #salta svg{width:44px;height:44px}
   .mostra{animation:luceforte .7s ease-in-out infinite !important}
   .luce-forte{animation:luceforte .7s ease-in-out infinite !important;z-index:6}
   @keyframes luce{0%,100%{box-shadow:0 0 4px 2px #ffe14d}50%{box-shadow:0 0 16px 6px #ffe14d}}
@@ -184,6 +189,7 @@
 <div id="overlay"><svg class="lab" id="labSvg" viewBox="0 0 900 380"></svg><div id="next"><svg viewBox="0 0 60 60"><path d="M10 24h24V10l20 20-20 20V36H10z" fill="#fff"/></svg></div></div>
 
 
+<div id="intro"><div id="introQuadro"></div><div id="salta" role="button" aria-label="Salta"><svg viewBox="0 0 60 60"><path d="M10 14L30 30L10 46ZM30 14L50 30L30 46Z" fill="#fff"/><rect x="50" y="14" width="6" height="32" rx="3" fill="#fff"/></svg></div></div>
 <div id="inizio"><div id="via" role="button" aria-label="Gioca"><svg viewBox="0 0 60 60"><path d="M18 10L50 30L18 50Z" fill="#fff"/></svg></div></div>
 <button class="tondo" id="musica" aria-label="Suoni"><svg viewBox="0 0 60 60"><path d="M8 22H18L32 10V50L18 38H8Z" fill="#2c2c2c"/><path class="onde" d="M40 20a14 14 0 0 1 0 20M47 13a24 24 0 0 1 0 34" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/><path class="no" d="M40 20L56 40M56 20L40 40" stroke="#e5484d" stroke-width="6" stroke-linecap="round" style="display:none"/></svg></button>
 <button class="tondo" id="casa" aria-label="Menu"><svg viewBox="0 0 60 60"><path d="M6 30L30 8L54 30M14 26V50H46V26" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="34" width="10" height="16" fill="#2c2c2c"/></svg></button>
@@ -928,7 +934,25 @@ function winTune(finale){
   musica.volume=.05; a.onended=a.onpause=()=>{ musica.volume=.22; }; rumore(finale?'festa':'vittoria');
 }
 // ogni tanto, raramente, dopo un robot riuscito passa il ladro: lo mette nel sacco e se lo porta via
-let senzaLadro=0, poliziaTra=null;        // dopo il ladro, due robot dopo, passa la polizia
+let senzaLadro=0, poliziaTra=null, avvocatoTra=null;   // ladro, due robot dopo la polizia, altri due dopo l'avvocato
+const AVVOCATO=`<ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.2)"/>
+ <path d="M-20 -4v-62h17v62zM4 -4v-62h17v62z" fill="#33343c"/><ellipse cx="-17" cy="-3" rx="17" ry="8" fill="#111"/><ellipse cx="9" cy="-3" rx="17" ry="8" fill="#111"/>
+ <rect x="-34" y="-146" width="68" height="86" rx="22" fill="#4a4d5c" stroke="#23252e" stroke-width="4"/><path d="M-16 -144l16 40 16 -40z" fill="#fff"/><path d="M-5 -134h10l4 34-9 10-9-10z" fill="#b3263a"/>
+ <circle cx="0" cy="-176" r="32" fill="#ffd9b3" stroke="#2c2c2c" stroke-width="4"/><path d="M-32 -182q0 -32 34 -30q30 0 30 30q-22 -18 -64 0z" fill="#3a2a1c"/>
+ <g fill="none" stroke="#111" stroke-width="3.5"><circle cx="-13" cy="-176" r="10"/><circle cx="12" cy="-176" r="10"/><path d="M-3 -176h5"/></g><circle cx="-13" cy="-176" r="3" fill="#111"/><circle cx="12" cy="-176" r="3" fill="#111"/>
+ <path d="M-12 -158h22" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/><path d="M-30 -128q-22 16 -22 44" fill="none" stroke="#4a4d5c" stroke-width="13" stroke-linecap="round"/>
+ <path d="M-66 -78v-9h20v9" fill="none" stroke="#5a3a22" stroke-width="5"/><rect x="-82" y="-78" width="52" height="38" rx="6" fill="#8a5a2e" stroke="#5a3a22" stroke-width="4"/><rect x="-61" y="-66" width="10" height="9" fill="#ffc928"/>`;
+async function avvocato(){
+  const g=document.getElementById('ladro');
+  g.innerHTML=`<g id="avvocato">${AVVOCATO}</g>`;
+  const a=g.querySelector('#avvocato'), sta=px=>a.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/22))*7})`);
+  rumore('avvocato');
+  await tween(1120,860,1600,sta);
+  await voce('avvocato1');
+  await sleep(300);
+  await tween(860,1180,1500,sta);
+  g.innerHTML='';
+}
 const AGENTE=`<ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.2)"/>
  <path d="M-20 -4v-62h17v62zM4 -4v-62h17v62z" fill="#1f2d52"/><ellipse cx="-17" cy="-3" rx="17" ry="8" fill="#111"/><ellipse cx="9" cy="-3" rx="17" ry="8" fill="#111"/>
  <rect x="-33" y="-146" width="66" height="86" rx="24" fill="#2f55a4" stroke="#17264a" stroke-width="4"/><path d="M-30 -74h60" stroke="#111" stroke-width="10"/><rect x="-7" y="-80" width="14" height="12" fill="#ffc928"/>
@@ -983,9 +1007,10 @@ async function win(){
                         await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
   await sleep(400);
   senzaLadro++;
-  const rubato=poliziaTra===null&&!L_().final&&current>=3&&(senzaLadro>=8||(senzaLadro>=4&&Math.random()<.35));
+  const rubato=poliziaTra===null&&avvocatoTra===null&&!L_().final&&current>=3&&(senzaLadro>=8||(senzaLadro>=4&&Math.random()<.35));
   if(rubato){ senzaLadro=0; await sleep(3500); await ruba(); poliziaTra=2; }      // prima finisce la musichetta
-  else if(poliziaTra!==null&&--poliziaTra<=0){ poliziaTra=null; await sleep(3500); await polizia(); }
+  else if(poliziaTra!==null){ if(--poliziaTra<=0){ poliziaTra=null; await sleep(3500); await polizia(); avvocatoTra=2; } }
+  else if(avvocatoTra!==null&&--avvocatoTra<=0){ avvocatoTra=null; await sleep(3500); await avvocato(); }
   completed=Math.max(completed,current+1); try{localStorage.setItem(CHIAVE,completed)}catch(e){}
   showLab(rubato);
 }
@@ -1096,6 +1121,10 @@ const FRASI={
  bot1:'Ops! Il mio esperimento è esploso!',
  ladro1:'Che bel robot! Adesso me lo prendo!',
  polizia1:'Siamo la polizia! Avete visto un ladro di robot?',
+ avvocato1:'Sono l\'avvocato del ladro. In realtà è stato il suo robot a tentare il mio cliente. Ci vedremo in tribunale!',
+ ein_intro1:'Voglio creare un robot! Non so come, ma voglio crearlo!',
+ ein_intro2:'La testa, il corpo, l\'antenna. Ma in che ordine?',
+ ein_intro3:'Ho un\'idea! Tu mi aiuti. Si comincia a lavorare!',
  aiuto_guarda:'Ti aiuto io. Guarda il disegno blu.',
  aiuto_ripeti:'Ripeti rifà le luci dentro. Il numero dice quante volte.',
  aiuto_se:'Se la prima luce è rossa, usa la riga sopra. Altrimenti quella sotto.',
@@ -1128,7 +1157,7 @@ let VOCI={}, muto=false, demo=false, partito=false, vocePlaying=null, ultimoClic
 try{ muto=localStorage.getItem('robot-muto')==='1'; }catch(e){}
 fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
 const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
-const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3'), ladro:new Audio('suoni/ladro.mp3'), sirena:new Audio('suoni/sirena.mp3')};
+const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3'), ladro:new Audio('suoni/ladro.mp3'), sirena:new Audio('suoni/sirena.mp3'), avvocato:new Audio('suoni/avvocato.mp3')};
 function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
 // dice una frase registrata; senza file resta zitto (mai la voce del browser)
 function voce(k){ return new Promise(res=>{
@@ -1287,8 +1316,49 @@ document.getElementById('next').onclick=async()=>{
   if(scena==='notte'){ await notte(); avantiNormale(); await mattino(); }
   else { avantiNormale(); await (scena==='pizza'?pizza():blackout()); }
 };
-document.getElementById('via').onclick=()=>{
+/* ---------- introduzione in 3 scene: Einstein vuole creare un robot ---------- */
+function scenaIntro(n){
+  const gira=(x,y,r,v)=>`<g transform="translate(${x},${y})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="${v*360}" dur="7s" repeatCount="indefinite"/>${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${-r*.17}" y="${-r*1.3}" width="${r*.34}" height="${r*.45}" rx="3" fill="#9db0c9" transform="rotate(${k*45})"/>`).join('')}<circle r="${r}" fill="#9db0c9"/><circle r="${r*.36}" fill="#dfe8f2"/></g></g>`;
+  const einstein=(x,su)=>`<g transform="translate(${x},430)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -${su};0 0" dur=".9s" repeatCount="indefinite"/>
+    <ellipse cx="0" cy="4" rx="70" ry="10" fill="rgba(0,0,0,.18)"/><path d="M-30 0v-60h22v60zM8 0v-60h22v60z" fill="#3d4a63"/><path d="M-62 -52q4 -118 62 -118t62 118z" fill="#fff" stroke="#2c2c2c" stroke-width="5"/><path d="M0 -165v108" stroke="#c9d2dc" stroke-width="5"/><path d="M-14 -166l14 26 14 -26z" fill="#d6402f"/>
+    <circle cx="0" cy="-222" r="62" fill="#fff" stroke="#2c2c2c" stroke-width="5"/><image href="${LOGO}" x="-48" y="-272" width="96" height="100" preserveAspectRatio="xMidYMid meet"/></g></g>`;
+  const robot=(x,y,k)=>`<g transform="translate(${x},${y}) scale(${k})">${robotSVG(targetState(LEVELS[4]),false,true)}</g>`;
+  let s=`<rect width="900" height="500" fill="#dfe8f2"/><rect y="430" width="900" height="70" fill="#b9c6d6"/>`+gira(90,90,34,1)+gira(150,130,20,-1);
+  if(n===1){      // il sogno
+    s+=`<rect x="690" y="40" width="160" height="150" rx="10" fill="#1d2c52" stroke="#8f7a62" stroke-width="10"/><circle cx="800" cy="85" r="24" fill="#ffe9a8"/><circle cx="725" cy="70" r="3" fill="#fff"/><circle cx="750" cy="140" r="3" fill="#fff"/><circle cx="815" cy="150" r="3" fill="#fff"/>`;
+    s+=einstein(260,8)+`<circle cx="345" cy="205" r="12" fill="#fff"/><circle cx="378" cy="172" r="19" fill="#fff"/><ellipse cx="520" cy="175" rx="150" ry="135" fill="#fff" stroke="#8fa3bd" stroke-width="5"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="1.6s" repeatCount="indefinite"/>${robot(520,285,.85)}</g>`;
+  } else if(n===2){   // non sa come fare: i pezzi volano
+    s+=`<rect x="560" y="50" width="290" height="190" rx="10" fill="#2f5a4a" stroke="#8f7a62" stroke-width="10"/><path d="M590 100q40 -30 70 5t80 -10M600 170h90M730 150l60 55M790 150l-60 55" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    const pezzo=(x,y,dur,g)=>`<g transform="translate(${x},${y})"><g><animateTransform attributeName="transform" type="rotate" values="-18;18;-18" dur="${dur}s" repeatCount="indefinite"/>${g}</g></g>`;
+    s+=einstein(280,14)+pezzo(130,250,1.4,`<rect x="-45" y="-35" width="90" height="70" rx="24" fill="#ffe27a" stroke="#c9a227" stroke-width="5"/><circle cx="-18" cy="-4" r="9" fill="#2b2438"/><circle cx="18" cy="-4" r="9" fill="#2b2438"/>`)
+      +pezzo(470,300,1.9,`<rect x="-45" y="-40" width="90" height="80" rx="20" fill="#ffa3a3" stroke="#c25555" stroke-width="5"/><rect x="-22" y="-18" width="44" height="30" rx="7" fill="#fff"/>`)
+      +pezzo(455,120,1.2,`<path d="M0 40V-20" stroke="#3f7d76" stroke-width="10"/><circle cy="-30" r="16" fill="#2f86ff" stroke="#fff" stroke-width="4"/>`)
+      +`<g fill="none" stroke="#d6402f" stroke-width="13" stroke-linecap="round"><path d="M240 80q0 -34 36 -34t36 32q0 22 -36 34v14"/><path d="M276 158v2"/></g>`;
+  } else {        // l'idea: la macchina e si comincia
+    s+=`<path d="M520 90h300v340h-300z M552 140h236v290h-236z" fill="#e36b2c" fill-rule="evenodd" stroke="#a8471a" stroke-width="6"/>`
+      +[170,250].map(y=>`<rect x="540" y="${y}" width="18" height="26" rx="5" fill="#55657d"/><path d="M558 ${y+5}l16 -6v28l-16 -6z" fill="#cfd6dd" stroke="#2c2c2c" stroke-width="3"/><rect x="782" y="${y}" width="18" height="26" rx="5" fill="#55657d"/><path d="M782 ${y+5}l-16 -6v28l16 -6z" fill="#cfd6dd" stroke="#2c2c2c" stroke-width="3"/>`).join('')
+      +[0,1,2,3,4].map(k=>`<circle cx="${590+k*40}" cy="115" r="12" fill="#7dff8a" stroke="#fff" stroke-width="3"><animate attributeName="opacity" values="1;.25;1" dur="1s" begin="${k*.18}s" repeatCount="indefinite"/></circle>`).join('')
+      +`<rect x="480" y="430" width="390" height="22" rx="11" fill="#444"/>`+robot(670,430,1.05)+einstein(280,18)
+      +`<g transform="translate(280,80)"><g><animateTransform attributeName="transform" type="scale" values="1;1.18;1" dur=".7s" repeatCount="indefinite"/><circle r="38" fill="#ffd21f" stroke="#c99a00" stroke-width="5"/><rect x="-18" y="34" width="36" height="22" rx="5" fill="#8d97a8"/><path d="M-62 0h-18M62 0h18M-45 -45l-13 -13M45 -45l13 -13M0 -62v-18" stroke="#ffb300" stroke-width="8" stroke-linecap="round"/></g></g>`;
+  }
+  return `<svg viewBox="0 0 900 500">${s}</svg>`;
+}
+async function introduzione(){
+  const box=document.getElementById('intro'), quadro=document.getElementById('introQuadro');
+  let saltata=false; box.style.display='flex';
+  document.getElementById('salta').onclick=()=>{ saltata=true; if(vocePlaying) vocePlaying.pause(); };
+  for(let n=1;n<=3&&!saltata;n++){
+    quadro.innerHTML=scenaIntro(n); quadro.classList.remove('entra'); void quadro.offsetWidth; quadro.classList.add('entra');
+    rumore('sbuca'); await voce('ein_intro'+n);
+    for(let k=0;k<8&&!saltata;k++) await sleep(100);
+  }
+  box.style.display='none'; quadro.innerHTML='';
+  try{ localStorage.setItem('robot-intro','1'); }catch(e){}
+}
+document.getElementById('via').onclick=async()=>{
   ac(); partito=true; ultimoClic=performance.now(); document.getElementById('inizio').style.display='none'; applicaMuto();
+  let vista=false; try{ vista=!!localStorage.getItem('robot-intro'); }catch(e){}
+  if(!vista){ demo=true; livelloVisto=current; await introduzione(); demo=false; ultimoClic=performance.now(); prossimo=performance.now()+30000; }
   if(current===0&&completed===0) setTimeout(dimostra,300); else livelloVisto=-1;
 };
 applicaMuto();
