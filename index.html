@@ -87,6 +87,7 @@
 
   /* luce sul passo di adesso: leggera, forte dopo 20 secondi (stesse regole degli esercizi) */
   .luce{animation:luce 1.3s ease-in-out infinite !important}
+  .mostra{animation:luceforte .7s ease-in-out infinite !important}
   .luce-forte{animation:luceforte .7s ease-in-out infinite !important;z-index:6}
   @keyframes luce{0%,100%{box-shadow:0 0 4px 2px #ffe14d}50%{box-shadow:0 0 16px 6px #ffe14d}}
   @keyframes luceforte{0%,100%{box-shadow:0 0 10px 5px #ffe14d,0 0 0 4px #fff;transform:scale(1)}50%{box-shadow:0 0 42px 20px #ffe14d,0 0 0 6px #fff;transform:scale(1.14)}}
@@ -310,6 +311,7 @@ LEVELS.push(
 );
 const MAX_LIGHTS=6;
 let starDef=[];      // ricetta del Mio blocco costruita dal bambino
+let errori=0, aiutoLivello=-1, spiegando=false, ultimoPasso='', passoAlle=0;   // aiuto a voce quando non ci arriva
 let curFirst=null;   // prima luce del robot in prova (livelli con il SE)
 const COLORS = { rossa:{fill:'#ffa3a3',line:'#c25555',ball:'#ff3b3b'}, gialla:{fill:'#ffe27a',line:'#c9a227',ball:'#ffc400'}, blu:{fill:'#9cc8ff',line:'#4a7fc2',ball:'#2f86ff'} };
 // LOGO: immagine della faccia di Einstein del logo della scuola (data URL o indirizzo del file).
@@ -516,6 +518,9 @@ function vita(){
 }
 // le lucine sui fianchi della macchina si rincorrono
 function lucine(){ let s=''; for(let k=0;k<7;k++) for(const x of [366,634]) s+=`<circle cx="${x}" cy="${80+k*34}" r="6" fill="#fff2b0"><animate attributeName="opacity" values="1;.2;.2;.2" dur="1s" begin="${k*.14}s" repeatCount="indefinite"/></circle>`; return s; }
+// spruzzatori: fanno parte della macchina arancione, due per fianco
+const UGELLI=[[404,170],[404,250],[596,170],[596,250]];
+function ugelli(){ return UGELLI.map(([x,y])=>{ const v=x<MX?-1:1; return `<rect x="${v<0?370:612}" y="${y-13}" width="18" height="26" rx="5" fill="#55657d" stroke="#a8471a" stroke-width="3"/><path d="M${x+v*16} ${y-8}L${x} ${y-14}V${y+14}L${x+v*16} ${y+8}Z" fill="#cfd6dd" stroke="#2c2c2c" stroke-width="3" stroke-linejoin="round"/><ellipse class="bocca" cx="${x}" cy="${y}" rx="4" ry="9" fill="#2c2c2c"/>`; }).join(''); }
 function drawScene(){
   scene.innerHTML=`
    <clipPath id="wc"><rect x="900" y="40" width="100" height="312"/></clipPath><g clip-path="url(#wc)"><rect x="905" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="40" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="64" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="88" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="112" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="136" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="160" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="184" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="208" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="232" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="256" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="280" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="885" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="925" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="965" y="304" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="905" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="945" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/><rect x="985" y="328" width="38" height="22" fill="#c0603e" stroke="#8a3d22" stroke-width="2"/></g>
@@ -526,6 +531,7 @@ function drawScene(){
    <g id="robot" transform="translate(${START_X},${GROUND})"></g>
    <path d="M350 8 h300 v${GROUND-8} h-300z M382 58 h236 v${GROUND-58} h-236z" fill="#e36b2c" fill-rule="evenodd" stroke="#a8471a" stroke-width="5"/>
    ${lucine()}
+   <g id="ugelli">${ugelli()}</g>
    <g id="lamps"></g>
    <g id="tracker"></g>
    <g id="fx"></g>`;
@@ -808,7 +814,7 @@ goBtn.onclick=async()=>{
     const last=t===trials.length-1;
     await tween(MX,(ok&&!last)?1150:END_X-100,1100,x=>{robotX=x;renderRobot(ok&&!last);});
     belt.classList.remove('belt-run');
-    if(!ok){ await fail(); newTrials(); drawTracker(); running=false; goBtn.classList.remove('disabled'); return; }
+    if(!ok){ await fail(); newTrials(); drawTracker(); running=false; goBtn.classList.remove('disabled'); errori++; if(errori>=2) setTimeout(spiega,300); return; }
     done[t]=true; drawTracker(last?-1:t+1); SND.win(); await sleep(last?300:900);
   }
   await win();
@@ -841,25 +847,23 @@ async function execItem(it,i){
 }
 async function spruzza(c,colora){
   const fx=document.getElementById('fx'), r=document.getElementById('robot'), bb=r.getBBox();
-  const y=bb.height>60 ? GROUND+bb.y*1.2+48 : GROUND-28, x=MX+150;
-  fx.innerHTML=`<g id="nebbia"></g><g id="lattina" transform="translate(${x+160},${y})"><path d="M10 -34V-600" stroke="#f2a33c" stroke-width="12"/><rect x="-4" y="-6" width="52" height="84" rx="12" fill="${c}" stroke="#2c2c2c" stroke-width="4"/><rect x="-4" y="22" width="52" height="20" fill="#fff"/><rect x="6" y="-22" width="32" height="18" rx="4" fill="#cfd6dd" stroke="#2c2c2c" stroke-width="4"/><rect x="0" y="-34" width="18" height="14" rx="3" fill="#2c2c2c"/></g>`;
-  const lat=fx.querySelector('#lattina'), neb=fx.querySelector('#nebbia');
-  await tween(160,0,260,d=>lat.setAttribute('transform',`translate(${x+d},${y})`));
-  await tween(0,1,600,k=>lat.setAttribute('transform',`translate(${x},${y+Math.sin(k*18)*9})`));
-  lat.setAttribute('transform',`translate(${x},${y})`); rumore('spruzzo');
+  const y=(bb.height>60 ? GROUND+bb.y*1.2+48 : GROUND-28)-27;
+  const bocche=[...document.querySelectorAll('#ugelli .bocca')];
+  bocche.forEach(b=>b.setAttribute('fill',c));
+  fx.innerHTML='<g id="nebbia"></g>';
+  const neb=fx.querySelector('#nebbia'); rumore('getto');
   let colorato=false;
   await tween(0,1,1700,k=>{
     let s='';
-    for(let i=0;i<6;i++){ const f=Math.random(), px=x-(x-MX+20)*f+(Math.random()-.5)*20, py=y-27+(Math.random()-.5)*110*f+f*22;
-      s+=`<circle cx="${px}" cy="${py}" r="${3+f*9+Math.random()*3}" fill="${c}" opacity="${.85-f*.35}"/>`; }
+    UGELLI.forEach(([nx,ny])=>{ for(let i=0;i<3;i++){ const f=Math.random(), tx=MX+(nx<MX?-20:20);
+      s+=`<circle cx="${nx+(tx-nx)*f+(Math.random()-.5)*14*f}" cy="${ny+(y-ny)*f+(Math.random()-.5)*60*f}" r="${2+f*9+Math.random()*2}" fill="${c}" opacity="${.9-f*.35}"/>`; } });
     neb.insertAdjacentHTML('beforeend',s);
-    while(neb.childNodes.length>90) neb.firstChild.remove();
+    while(neb.childNodes.length>150) neb.firstChild.remove();
     if(!colorato&&k>.45){ colorato=true; colora(); }
   });
   if(!colorato) colora();
   await tween(1,0,300,o=>neb.setAttribute('opacity',o));
-  await tween(0,200,220,d=>lat.setAttribute('transform',`translate(${x+d},${y})`));
-  fx.innerHTML='';
+  fx.innerHTML=''; bocche.forEach(b=>b.setAttribute('fill','#2c2c2c'));
 }
 const R=(on,rot,fx)=>renderRobot(on,rot,fx);
 function stars(x,y,show){
@@ -917,33 +921,14 @@ async function fail(){
   document.getElementById('blueprint').classList.remove('shake');
   robotState=startState(L_(),null); robotX=START_X; renderRobot(); drawLamps(-1);
 }
-/* Musichetta della vittoria: l'Inno alla gioia (Beethoven, libero da diritti) suonato come un carillon.
-   A ogni livello si sente un pezzetto in più; ogni 5 livelli entra uno strumento nuovo. */
-const C5=523,D5=587,E5=659,F5=698,G5=784,G4=392,C4=262;
-const ODE=[[E5,1],[E5,1],[F5,1],[G5,1],[G5,1],[F5,1],[E5,1],[D5,1],[C5,1],[C5,1],[D5,1],[E5,1],[E5,1.5],[D5,.5],[D5,2],
-           [E5,1],[E5,1],[F5,1],[G5,1],[G5,1],[F5,1],[E5,1],[D5,1],[C5,1],[C5,1],[D5,1],[E5,1],[D5,1.5],[C5,.5],[C5,2]];
-function bell(f,d,vol,t){                       // suono da carillon: attacco morbido, coda che sfuma, armonica all'ottava
-  const a=ac(),T=a.currentTime+t;
-  [[f,vol],[f*2,vol*.25],[f*3,vol*.08]].forEach(([fr,v])=>{
-    const o=a.createOscillator(),g=a.createGain(); o.type='sine'; o.frequency.value=fr;
-    g.gain.setValueAtTime(0,T); g.gain.linearRampToValueAtTime(v,T+.008); g.gain.exponentialRampToValueAtTime(.0005,T+d+.35);
-    o.connect(g); g.connect(a.destination); o.start(T); o.stop(T+d+.4); });
-}
-function winTune(level){
-  const n=Math.min(4+Math.round(level*26/19),ODE.length), beat=.17;
-  const notes=ODE.slice(0,n); if(notes[notes.length-1][0]!==C5) notes.push([C5,2]);  // finisce sempre sul Do
-  let t=0;
-  notes.forEach(([f,b],i)=>{
-    bell(f,b*beat,.16,t);                                                       // melodia
-    if(level>=4 && Number.isInteger(t/beat/2)) bell((f===D5||f===G5)?G4/2:C4/2,beat*2,.10,t);   // basso: Do o Sol
-    if(level>=9) setTimeout(()=>noise(.03,Number.isInteger(t/beat/2)?.07:.035),t*1000);      // spazzola leggera
-    if(level>=14) bell(f*0.8,b*beat,.05,t);                                     // seconda voce, una terza sotto
-    t+=b*beat;
-  });
-  return t;
+/* Musichetta di vittoria simpatica (ElevenLabs): corta a ogni livello, piu lunga alla festa finale */
+function winTune(finale){
+  const a=rumori[finale?'festa':'vittoria'];
+  musica.volume=.05; a.onended=a.onpause=()=>{ musica.volume=.22; }; rumore(finale?'festa':'vittoria');
 }
 async function win(){
-  winTune(current); renderRobot(true);
+  renderRobot(true); await voce('bene_'+tipoLivello(L_()));      // perche ha funzionato
+  winTune(!!L_().final);
   for(let k=0;k<3;k++){ await tween(0,-25,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);});
                         await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
   await sleep(400);
@@ -976,7 +961,6 @@ function showLab(){
     for(let k=0;k<70;k++){ const x=Math.random()*900, d=1.5+Math.random()*2, del=Math.random()*2;
       s+=`<rect x="${x}" y="-20" width="9" height="14" fill="${cols[k%5]}"><animate attributeName="y" from="-20" to="470" dur="${d}s" begin="${del}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" from="0 ${x} 0" to="360 ${x} 0" dur="${d}s" repeatCount="indefinite"/></rect>`; }
     s+=`<g transform="translate(450,105)"><path d="M0 -38 L11 -12 L40 -11 L17 6 L25 34 L0 18 L-25 34 L-17 6 L-40 -11 L-11 -12Z" fill="#ffc928" stroke="#fff" stroke-width="4"><animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur=".8s" repeatCount="indefinite"/></path></g>`;
-    [523,659,784,1047,784,1047,1319].forEach((f,k)=>tone(f,.3,'triangle',.14,.6+k*.18));
   }
   L.innerHTML=s;
   document.getElementById('next').style.display=fin?'none':'flex';
@@ -1022,6 +1006,7 @@ function startLevel(){
   starDef=L_().star?(L_().starPreset?[...L_().starPreset]:Array(L_().starSlots||2).fill(null)):[];
   curFirst=L_().cond||null; robotState=startState(L_(),null); newTrials(); robotX=START_X;
   drawScene(); drawTracker(); renderRobot(); drawBlueprint(); drawPalette(); drawSlots(); drawDots();
+  errori=0; aiutoLivello=-1; ultimoPasso='';
   if(L_().hand) setTimeout(showHand,800);
 }
 TOTAL_LEVELS=LEVELS.length;
@@ -1050,17 +1035,44 @@ const FRASI={
  notte:'È ora di andare a dormire, scienziato. Sono stanco!',
  mattino:'Ecco un\'altra mattinata di duro lavoro, scienziato!',
  pul3:'Ancora qui a lavorare? Ma quando ti prendi una vacanza, scienziato pazzo?',
- piz1:'Consegna a domicilio! Pizza per lo scienziato affamato!',
+ piz1:'È questo il laboratorio di Einstein? Avete ordinato voi le pizze?',
  piz2:'Evviva, la pizza! Il robot può aspettare.',
  bui1:'Ops! Ho staccato la spina per passare l\'aspirapolvere!',
  bui2:'La mia invenzione! Riaccendi subito la luce!',
- bot1:'Ops! Il mio esperimento è esploso!'
+ bot1:'Ops! Il mio esperimento è esploso!',
+ aiuto_guarda:'Ti aiuto io. Guarda il disegno blu.',
+ aiuto_ripeti:'Ripeti rifà le luci dentro. Il numero dice quante volte.',
+ aiuto_se:'Se la prima luce è rossa, usa la riga sopra. Altrimenti quella sotto.',
+ aiuto_stella:'Prima riempi la stella. Poi usala quando ti serve.',
+ aiuto_corpo:'Qui ci va il corpo.',
+ aiuto_testa:'Qui ci va la testa.',
+ aiuto_antenna:'Qui ci va la antenna.',
+ aiuto_rossa:'Qui ci va il colore rosso.',
+ aiuto_gialla:'Qui ci va il colore giallo.',
+ aiuto_blu:'Qui ci va il colore blu.',
+ aiuto_lr:'Qui ci va la luce rossa.',
+ aiuto_lg:'Qui ci va la luce gialla.',
+ aiuto_lb:'Qui ci va la luce blu.',
+ aiuto_ripeti_qui:'Qui ci va il blocco Ripeti.',
+ aiuto_se_qui:'Qui ci va il blocco del bivio.',
+ aiuto_star:'Qui ci va la stella.',
+ aiuto_togli:'Tocca questo blocco per toglierlo.',
+ aiuto_num2:'Tocca il numero finché diventa due.',
+ aiuto_num3:'Tocca il numero finché diventa tre.',
+ aiuto_num4:'Tocca il numero finché diventa quattro.',
+ aiuto_num5:'Tocca il numero finché diventa cinque.',
+ bene_pezzi:'Bravo! Hai messo i pezzi nell\'ordine giusto.',
+ bene_debug:'Bravo! Hai trovato l\'errore e lo hai aggiustato.',
+ bene_luci:'Bravo! Le luci si accendono nell\'ordine dei blocchi.',
+ bene_ripeti:'Bravo! Ripeti ha rifatto le luci al posto tuo.',
+ bene_se:'Bravo! Il robot ha guardato la luce e ha scelto.',
+ bene_stella:'Bravo! La stella ha rifatto le tue luci.'
 };
 let VOCI={}, muto=false, demo=false, partito=false, vocePlaying=null, ultimoClic=performance.now();
 try{ muto=localStorage.getItem('robot-muto')==='1'; }catch(e){}
 fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
 const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
-const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), spruzzo:new Audio('suoni/spruzzo.mp3')};
+const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3')};
 function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
 // dice una frase registrata; senza file resta zitto (mai la voce del browser)
 function voce(k){ return new Promise(res=>{
@@ -1074,7 +1086,7 @@ function voce(k){ return new Promise(res=>{
 function applicaMuto(){
   document.querySelector('#musica .onde').style.display=muto?'none':'';
   document.querySelector('#musica .no').style.display=muto?'':'none';
-  if(muto){ musica.pause(); if(vocePlaying) vocePlaying.pause(); if(AC) AC.suspend(); }
+  if(muto){ Object.values(rumori).forEach(a=>a.pause()); russa.pause(); musica.pause(); if(vocePlaying) vocePlaying.pause(); if(AC) AC.suspend(); }
   else { if(AC) AC.resume(); if(partito) musica.play().catch(()=>{}); }
 }
 document.getElementById('musica').onclick=()=>{ muto=!muto; try{localStorage.setItem('robot-muto',muto?'1':'0')}catch(e){} applicaMuto(); };
@@ -1092,7 +1104,7 @@ function daIlluminare(){
 function luce(){
   const fermo=performance.now()-ultimoClic;
   const guidato=partito&&current===1&&completed<2, unico=!partito||document.getElementById('overlay').style.display==='flex';
-  const forte=fermo>20000, accesa=forte||guidato||unico||fermo>10000;
+  const forte=fermo>20000, accesa=forte||guidato||unico||fermo>10000||aiutoLivello===current;
   const el=accesa?daIlluminare():[];
   document.querySelectorAll('.luce,.luce-forte').forEach(e=>{ if(!el.includes(e)||e.classList.contains('luce-forte')!==forte) e.classList.remove('luce','luce-forte'); });
   el.forEach(e=>e.classList.add(forte?'luce-forte':'luce'));
@@ -1115,7 +1127,7 @@ async function dimostra(){
 // secondo livello: dice esattamente cosa fare, un passo alla volta
 let passoDetto='', dettoAlle=0;
 async function guida(){
-  if(demo||running||!partito||current!==1||completed>=2||document.getElementById('overlay').style.display==='flex') return;
+  if(demo||running||!partito||spiegando||aiutoLivello===current||current!==1||completed>=2||document.getElementById('overlay').style.display==='flex') return;
   if(vocePlaying) return;
   const h=defaultHand(), k=h.from?'prova_'+h.from.match(/data-type="(\w+)"/)[1]:'prova_via';
   const ora=performance.now(), dopo=ora-ultimoClic>20000&&ora-dettoAlle>20000;
@@ -1131,8 +1143,9 @@ setInterval(()=>{ if(!partito||current===livelloVisto) return; livelloVisto=curr
 // ogni tanto sbuca Einstein, ogni tanto passa la signora delle pulizie
 let turno=0;
 async function passante(){
-  if(!partito||demo||running||drag||vocePlaying||current<2||document.getElementById('overlay').style.display==='flex') return false;
+  if(!partito||demo||running||drag||vocePlaying||spiegando||aiutoLivello===current||current<2||document.getElementById('overlay').style.display==='flex') return false;
   turno++;
+  if(current>=11&&turno%4===0){ await pizza(); return true; }       // il fattorino torna anche dopo il decimo
   if(current>=5&&turno%3===0){ await esperimento(); return true; }
   if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await voce(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
   else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await voce(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
@@ -1143,6 +1156,33 @@ setInterval(async()=>{ if(performance.now()<prossimo) return; prossimo=Infinity;
 
 // dopo il quinto robot: si va a dormire, poi un altro giorno col caffè
 const russa=new Audio('suoni/russa.mp3');
+const tipoLivello=L=>L.star?'stella':L.cond?'se':L.palette.includes('ripeti')?'ripeti':L.preset?'debug':L.base?'luci':'pezzi';
+const coperto=()=>document.getElementById('overlay').style.display==='flex';
+async function mostra(sel,k){ const e=sel.map(s=>document.querySelector(s)).find(Boolean); if(e) e.classList.add('mostra'); await voce(k); if(e) e.classList.remove('mostra'); }
+async function spiega(){
+  if(spiegando||running||demo||coperto()) return;
+  spiegando=true; hideHand(); const lv=current, L=L_(), ancora=()=>current===lv&&!running;
+  await mostra(['#blueprint'],'aiuto_guarda');
+  if(ancora()){
+    if(L.star) await mostra(['.starBox'],'aiuto_stella');
+    else if(L.cond) await mostra(['.seBox','#palette .block[data-type="se"]'],'aiuto_se');
+    else if(L.palette.includes('ripeti')) await mostra(['.repBox','#palette .block[data-type="ripeti"]'],'aiuto_ripeti');
+  }
+  if(current===lv){ aiutoLivello=lv; ultimoPasso=''; }
+  spiegando=false;
+}
+function passoAiuto(h){
+  if(h.tap){ if(h.tap==='#go') return 'prova_via'; const m=h.tap.match(/repBox\[data-i="(\d+)"\] \.count/); return m?'aiuto_num'+L_().target[m[1]].n:'aiuto_togli'; }
+  const t=h.from.match(/data-type="(\w+)"/)[1]; return t==='ripeti'||t==='se'?`aiuto_${t}_qui`:'aiuto_'+t;
+}
+// dopo la spiegazione accompagna passo per passo; e parte da sola se resta fermo 40 secondi
+setInterval(()=>{
+  if(!partito||demo||running||spiegando||vocePlaying||drag||coperto()) return;
+  const ora=performance.now();
+  if(aiutoLivello!==current){ if(current>=2&&ora-ultimoClic>40000&&ora-passoAlle>40000){ passoAlle=ora; spiega(); } return; }
+  const h=defaultHand(), k=passoAiuto(h), id=k+(h.to||h.tap);
+  if(id!==ultimoPasso||(ora-ultimoClic>20000&&ora-passoAlle>20000)){ ultimoPasso=id; passoAlle=ora; showHand(true); voce(k); }
+},600);
 async function notte(){
   demo=true; hideHand(); const n=document.getElementById('notte'); n.className=''; n.style.display='block';
   await sleep(900); await voce('notte'); n.classList.add('vaaletto'); await sleep(3100);
