@@ -1011,13 +1011,15 @@ async function win(){
   else if(poliziaTra!==null){ if(--poliziaTra<=0){ poliziaTra=null; await sleep(3500); await polizia(); avvocatoTra=2; } }
   else if(avvocatoTra!==null&&--avvocatoTra<=0){ avvocatoTra=null; await sleep(3500); await avvocato(); }
   completed=Math.max(completed,current+1); try{localStorage.setItem(CHIAVE,completed)}catch(e){}
-  showLab(rubato);
+  showLab();
 }
 
 /* ---------- laboratorio (premio) ---------- */
 const doneRobots=[];
-function showLab(rubato){
-  doneRobots[current]=rubato?null:targetState(L_(),L_().cond);     // se il ladro lo ha preso, quel posto resta vuoto
+function showLab(){
+  // ogni livello fatto resta nella mappa, anche se è passato il ladro o si è riaperto il gioco (utente 9/12/2026: «mi fai sparire i completamenti delle missioni»)
+  for(let i=0;i<completed;i++) if(!doneRobots[i]) doneRobots[i]=targetState(LEVELS[i],LEVELS[i].cond);
+  doneRobots[current]=targetState(L_(),L_().cond);
   const fin=!!L_().final;
   const L=document.getElementById('labSvg'); L.setAttribute('viewBox','0 0 900 460');
   let s=`
