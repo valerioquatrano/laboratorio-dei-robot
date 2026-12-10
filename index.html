@@ -166,6 +166,25 @@
   #botto.boom .pezzo-vola{animation:vola 1.4s ease-out forwards}
   @keyframes vola{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
   #notte.spento .buio{opacity:.42}
+  /* la ricetta della stella sta in alto, lontana dalla fila: sembrava un pezzo della sequenza (utente 10/12/2026) */
+  .starBox{position:fixed;left:29vw;top:7vh;z-index:20;box-shadow:0 8px 0 #a8404f,0 0 0 8px rgba(255,255,255,.75)}
+  /* piccoli tutorial a figure, quando arriva la cosa difficile (utente 10/12/2026) */
+  #tut{position:fixed;inset:0;z-index:60;background:rgba(20,28,52,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh}
+  #tut .scena{display:flex;align-items:center;justify-content:center;gap:2.5vw;background:#fff;border:6px solid #FFAB19;border-radius:28px;padding:1.5vh 3vw;min-width:56vw;height:36vh;visibility:hidden}
+  #tut .scena.on{visibility:visible;animation:tutEntra .35s ease-out}
+  @keyframes tutEntra{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  #tut .rob{position:relative;height:33vh} #tut .rob>svg{height:33vh;width:auto;display:block;overflow:visible}
+  #tut .qui svg{width:7vh;height:auto;display:block} #tut .fr svg{width:9vh;height:auto;display:block}
+  #tut .qui{position:absolute;transform:translate(-110%,-50%);animation:tutQui .8s ease-in-out infinite alternate}
+  @keyframes tutQui{to{margin-left:-1.6vh}}
+  #tut .fr{font-size:8vh;color:#2c2c2c;font-weight:900}
+  #tut .palla{width:11vh;height:11vh;border-radius:50%;border:5px solid #2c2c2c;visibility:hidden}
+  #tut .palla.on{visibility:visible;animation:tutEntra .3s ease-out}
+  #tut .pezzo{width:12vh;height:12vh;border-radius:18px;background:#FF6680;display:flex;align-items:center;justify-content:center}
+  #tut .pezzo.rip{background:#FFAB19;color:#fff;font:900 5vh system-ui;width:auto;padding:0 1.5vw;gap:.8vw}
+  #tut .pezzo svg{width:9vh;height:9vh}
+  #tutAvanti{width:13vh;height:13vh;border-radius:50%;background:#2fa84f;border:6px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #tutAvanti svg{width:60%;height:60%}
 </style>
 </head>
 <body>
@@ -189,6 +208,7 @@
 
 
 <div id="intro"><div id="introQuadro"></div><div id="salta" role="button" aria-label="Salta"><svg viewBox="0 0 60 60"><path d="M10 14L30 30L10 46ZM30 14L50 30L30 46Z" fill="#fff"/><rect x="50" y="14" width="6" height="32" rx="3" fill="#fff"/></svg></div></div>
+<div id="tut"><div class="scena"></div><div class="scena"></div><div id="tutAvanti" role="button" aria-label="Avanti"><svg viewBox="0 0 60 60"><path d="M10 24h24V10l20 20-20 20V36H10z" fill="#fff"/></svg></div></div>
 <div id="inizio"><div id="via" role="button" aria-label="Gioca"><svg viewBox="0 0 60 60"><path d="M18 10L50 30L18 50Z" fill="#fff"/></svg></div></div>
 <button class="tondo" id="musica" aria-label="Suoni"><svg viewBox="0 0 60 60"><path d="M8 22H18L32 10V50L18 38H8Z" fill="#2c2c2c"/><path class="onde" d="M40 20a14 14 0 0 1 0 20M47 13a24 24 0 0 1 0 34" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/><path class="no" d="M40 20L56 40M56 20L40 40" stroke="#e5484d" stroke-width="6" stroke-linecap="round" style="display:none"/></svg></button>
 <button class="tondo" id="casa" aria-label="Menu"><svg viewBox="0 0 60 60"><path d="M6 30L30 8L54 30M14 26V50H46V26" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="34" width="10" height="16" fill="#2c2c2c"/></svg></button>
@@ -660,8 +680,7 @@ function drawSlots(active=null, iter){
     box.innerHTML=`<div class="starIcon">${ICON.star}</div><div class="eq">=</div>`;
     const row=document.createElement('div'); row.className='repInner';
     starDef.forEach((b,j)=>row.appendChild(slotEl(b,`f.${j}`,active===`f.${j}`,true)));
-    box.appendChild(row); machEl.appendChild(box);
-    const sep=document.createElement('div'); sep.className='vsep'; machEl.appendChild(sep);
+    box.appendChild(row); machEl.appendChild(box);   // sta in alto nella scena, mai nella fila (CSS .starBox)
   }
   const small=program.length>4 || !!L_().star;
   program.forEach((it,i)=>{
@@ -999,7 +1018,7 @@ async function ruba(){
   g.innerHTML='';
 }
 async function win(){
-  renderRobot(true); await voce('bene_'+tipoLivello(L_()));      // perche ha funzionato
+  renderRobot(true); await voce(L_().cond?`bene_se${current+1}${curFirst===L_().cond?'r':'n'}`:'bene_'+tipoLivello(L_()));      // perche ha funzionato
   if(!L_().final) winTune(false);
   for(let k=0;k<3;k++){ await tween(0,-25,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);});
                         await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
@@ -1249,7 +1268,24 @@ const FRASI={
  bene_debug:'Bravo! Hai trovato l\'errore e lo hai aggiustato.',
  bene_luci:'Bravo! Le luci si accendono nell\'ordine dei blocchi.',
  bene_ripeti:'Bravo! Il blocco ripeti ha fatto le luci al posto tuo.',
- bene_se:'Bravo! Il robot ha guardato la luce e ha scelto.',
+ bene_se13r:'Bravo! La luce era rossa, quindi il robot ha fatto una luce gialla.',
+ bene_se13n:'Bravo! La luce non era rossa, quindi il robot ha fatto una luce blu.',
+ bene_se14r:'Bravo! La luce era rossa, quindi il robot ha fatto due luci gialle.',
+ bene_se14n:'Bravo! La luce non era rossa, quindi il robot ha fatto due luci rosse.',
+ bene_se15r:'Bravo! La luce era rossa, quindi il robot ha fatto blu e giallo.',
+ bene_se15n:'Bravo! La luce non era rossa, quindi il robot ha fatto giallo e blu.',
+ bene_se20r:'Bravo! La luce era rossa, quindi la stella ha fatto giallo e blu.',
+ bene_se20n:'Bravo! La luce non era rossa, quindi il robot ha fatto blu, giallo e blu.',
+ tut13a:'Se la luce rossa è accesa, il robot fa una luce gialla.',
+ tut13b:'Se invece la luce non è rossa, il robot fa una luce blu.',
+ tut14a:'Se la luce rossa è accesa, il robot fa due luci gialle.',
+ tut14b:'Se invece la luce non è rossa, il robot fa due luci rosse.',
+ tut16a:'Prima metti nella stella una luce rossa e una gialla.',
+ tut16b:'Poi metti la stella nella fila, e il robot fa rosso e giallo.',
+ tut19a:'Il robot accende prima la luce blu.',
+ tut19b:'Poi il blocco ripeti usa la stella due volte.',
+ tut20a:'Se la luce rossa è accesa, la stella fa giallo e blu.',
+ tut20b:'Se invece la luce non è rossa, il robot fa blu, giallo e blu.',
  bene_stella:'Bravo! La stella ha rifatto le tue luci.'
 };
 let VOCI={}, muto=false, demo=false, partito=false, vocePlaying=null, ultimoClic=performance.now();
@@ -1278,16 +1314,77 @@ document.getElementById('casa').onclick=()=>{ location.href='https://valerioquat
 document.querySelector('#einstein .disco').innerHTML=`<svg viewBox="-98 -318 196 196">${scienziato()}</svg>`;
 ['pointerdown','pointerup'].forEach(n=>window.addEventListener(n,()=>{ultimoClic=performance.now();},true));
 
+/* ---------- piccoli tutorial quando arriva la cosa difficile (utente 10/12/2026: «Appena arriva il problema fai un tutorial») ---------- */
+const TUT={12:'se',13:'se',15:'stella',18:'ripeti',19:'sestella'};
+let tutAperto=false, tutLivello=-1;
+function tutRobot(colore){
+  const prima=robotState, x=robotX;
+  robotState=startState(L_(),colore); robotState.lights=[colore]; robotX=START_X; renderRobot();
+  const originale=document.getElementById('robot'), b=originale.getBBox(), g=originale.cloneNode(true);
+  g.removeAttribute('transform'); g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  const d=document.createElement('div'); d.className='rob';
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox',`${b.x-8} ${b.y-8} ${b.width+16} ${b.height+16}`); s.appendChild(g); d.appendChild(s);
+  robotState=prima; robotX=x; renderRobot();
+  return d;
+}
+// la freccia va sulla prima luce accesa del robot disegnato
+function tutFreccia(d,colore){
+  const luce=[...d.querySelectorAll('circle')].find(c=>(c.getAttribute('fill')||'').toLowerCase()===COLORS[colore].ball.toLowerCase());
+  if(!luce) return;
+  const a=luce.getBoundingClientRect(), r=d.getBoundingClientRect(), f=document.createElement('b');
+  f.className='qui'; f.innerHTML=tutArco('#CC1BA8'); f.style.left=(a.left-r.left)+'px'; f.style.top=(a.top+a.height/2-r.top)+'px'; d.appendChild(f);
+}
+const tutEl=(classe,html='')=>{ const e=document.createElement('div'); e.className=classe; e.innerHTML=html; return e; };
+const tutPalla=c=>{ const p=tutEl('palla'); p.style.background=COLORS[c].ball; return p; };
+const tutArco=c=>`<svg viewBox="0 0 60 40"><path d="M4 14h30V4l22 16-22 16V26H4z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const tutFr=()=>tutEl('fr',tutArco('#2c2c2c'));
+async function tutScena(box,pezzi,frase){
+  box.innerHTML=''; pezzi.forEach(p=>box.appendChild(p)); box.classList.add('on');
+  const rob=box.querySelector('.rob'); if(rob) tutFreccia(rob,rob.dataset.colore);
+  const palle=[...box.querySelectorAll('.palla')];
+  const voceFinita=voce(frase);
+  for(const p of palle){ await sleep(450); p.classList.add('on'); tone(620,.08,'sine',.12); }
+  await voceFinita; await sleep(500);
+}
+async function tutorial(){
+  const tipo=TUT[current], n=current+1, L=L_(), t=document.getElementById('tut'), s=[...t.querySelectorAll('.scena')], avanti=document.getElementById('tutAvanti');
+  tutAperto=true; demo=true; hideHand(); s.forEach(e=>{ e.classList.remove('on'); e.innerHTML=''; }); avanti.style.display='none'; t.style.display='flex';
+  const robot=c=>{ const d=tutRobot(c); d.dataset.colore=c; return d; };
+  const esito=c=>run(L.target,startState(L,c),L.star).lights.slice(1).map(tutPalla);
+  const stella=()=>tutEl('pezzo',ICON.star);
+  if(tipo==='se'||tipo==='sestella'){
+    await tutScena(s[0],[robot(L.cond),tutFr(),...(tipo==='sestella'?[stella(),tutFr()]:[]),...esito(L.cond)],`tut${n}a`);
+    await tutScena(s[1],[robot(L.alt),tutFr(),...esito(L.alt)],`tut${n}b`);
+  } else if(tipo==='stella'){
+    await tutScena(s[0],[stella(),tutEl('fr','='),...L.star.map(k=>tutPalla(k==='lr'?'rossa':k==='lg'?'gialla':'blu'))],`tut${n}a`);
+    await tutScena(s[1],[stella(),tutFr(),...L.star.map(k=>tutPalla(k==='lr'?'rossa':k==='lg'?'gialla':'blu'))],`tut${n}b`);
+  } else {
+    await tutScena(s[0],[tutPalla('blu')],`tut${n}a`);
+    const r=tutEl('pezzo rip',ICON.ripeti+'<span>2</span>'+ICON.star);
+    await tutScena(s[1],[r,tutFr(),...['rossa','gialla','rossa','gialla'].map(tutPalla)],`tut${n}b`);
+  }
+  avanti.style.display='flex';
+}
+document.getElementById('tutAvanti').onclick=()=>{
+  document.getElementById('tut').style.display='none'; tutAperto=false; demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
+  if(L_().hand) showHand();
+};
+setInterval(()=>{
+  if(!partito||tutAperto||current===tutLivello||demo||running||vocePlaying||coperto()) return;
+  tutLivello=current; if(TUT[current]) tutorial();
+},400);
+
 // la luce sta solo sulla cosa da toccare adesso
 function daIlluminare(){
   if(!partito) return [document.getElementById('via')];
+  if(tutAperto){ const a=document.getElementById('tutAvanti'); return a.style.display==='none'?[]:[a]; }
   if(demo||running) return [];
   if(document.getElementById('overlay').style.display==='flex') return [document.getElementById('next')];
   const h=defaultHand(); return (h.tap?[h.tap]:[h.from,h.to]).map(s=>document.querySelector(s)).filter(Boolean);
 }
 function luce(){
   const fermo=performance.now()-ultimoClic;
-  const guidato=partito&&current===1&&completed<2, unico=!partito||document.getElementById('overlay').style.display==='flex';
+  const guidato=partito&&current===1&&completed<2, unico=!partito||tutAperto||document.getElementById('overlay').style.display==='flex';
   const forte=fermo>20000, accesa=forte||guidato||unico||fermo>10000||aiutoLivello===current;
   const el=accesa?daIlluminare():[];
   document.querySelectorAll('.luce,.luce-forte').forEach(e=>{ if(!el.includes(e)||e.classList.contains('luce-forte')!==forte) e.classList.remove('luce','luce-forte'); });
