@@ -1170,6 +1170,8 @@ function checkLevels(){
 
 /* ---------- avvio livello ---------- */
 function startLevel(){
+  // la tazza si vede solo nella mattina dopo che Einstein va a dormire (utente 10/12/2026): ogni altro livello parte senza
+  document.getElementById('caffe').style.display='none';
   program=L_().preset?clone(L_().preset):Array(L_().slots).fill(null);
   starDef=L_().star?(L_().starPreset?[...L_().starPreset]:Array(L_().starSlots||2).fill(null)):[];
   curFirst=L_().cond||null; robotState=startState(L_(),null); newTrials(); robotX=START_X;
@@ -1223,7 +1225,7 @@ const FRASI={
  ein_intro2:'La testa, il corpo, l\'antenna. Ma in che ordine?',
  ein_intro3:'Ho un\'idea! Tu mi aiuti. Si comincia a lavorare!',
  aiuto_guarda:'Ti aiuto io. Guarda il disegno blu.',
- aiuto_ripeti:'Ripeti rifà le luci dentro. Il numero dice quante volte.',
+ aiuto_ripeti:'Il blocco ripeti rifà le luci dentro. Il numero dice quante volte.',
  aiuto_se:'Se la prima luce è rossa, usa la riga sopra. Altrimenti quella sotto.',
  aiuto_stella:'Prima riempi la stella. Poi usala quando ti serve.',
  aiuto_corpo:'Qui ci va il corpo.',
@@ -1246,7 +1248,7 @@ const FRASI={
  bene_pezzi:'Bravo! Hai messo i pezzi nell\'ordine giusto.',
  bene_debug:'Bravo! Hai trovato l\'errore e lo hai aggiustato.',
  bene_luci:'Bravo! Le luci si accendono nell\'ordine dei blocchi.',
- bene_ripeti:'Bravo! Ripeti ha rifatto le luci al posto tuo.',
+ bene_ripeti:'Bravo! Il blocco ripeti ha fatto le luci al posto tuo.',
  bene_se:'Bravo! Il robot ha guardato la luce e ha scelto.',
  bene_stella:'Bravo! La stella ha rifatto le tue luci.'
 };
