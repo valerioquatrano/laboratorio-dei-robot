@@ -965,7 +965,7 @@ async function avvocato(frase='avvocato1'){
   const a=g.querySelector('#avvocato'), sta=px=>a.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/22))*7})`);
   rumore('avvocato');
   await tween(1120,860,1600,sta);
-  await breve(frase);
+  await voce(frase);
   await sleep(300);
   await tween(860,1180,1500,sta);
   g.innerHTML='';
@@ -985,7 +985,7 @@ async function polizia(){
                   b.setAttribute('transform',`translate(${px+78},${GROUND-Math.abs(Math.cos(px/20))*9})`); };
   rumore('sirena');
   await tween(1120,150,1900,sta);                    // arrivano da destra fino a davanti al laboratorio
-  await breve('polizia1');
+  await voce('polizia1');
   await tween(150,200,250,sta); await tween(200,150,250,sta);
   await sleep(500);
   await tween(150,-200,1700,sta);                    // corrono via all'inseguimento
@@ -1007,7 +1007,7 @@ async function ruba(){
   const metti=(px,py,k)=>s.setAttribute('transform',`translate(${px},${py}) scale(${k})`);
   rumore('ladro');
   await tween(1100,x+140,1600,sta);
-  await breve('ladro1');
+  await voce('ladro1');
   s.innerHTML=SACCO; metti(x+80,GROUND-100,.2);
   await tween(0,1,500,k=>metti(x+80-80*k,GROUND-100-220*k,.2+.85*k));     // il sacco sale sopra il robot
   await tween(0,1,500,k=>metti(x,GROUND-320+320*k,1.05));                  // e cala su di lui
@@ -1018,7 +1018,7 @@ async function ruba(){
   g.innerHTML='';
 }
 async function win(){
-  renderRobot(true); await breve(L_().cond?`bene_se${current+1}${curFirst===L_().cond?'r':'n'}`:'bene_'+tipoLivello(L_()));      // perche ha funzionato
+  renderRobot(true); await voce(L_().cond?`bene_se${current+1}${curFirst===L_().cond?'r':'n'}`:'bene_'+tipoLivello(L_()));      // perche ha funzionato
   if(!L_().final) winTune(false);
   for(let k=0;k<3;k++){ await tween(0,-25,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);});
                         await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
@@ -1046,11 +1046,11 @@ async function sushi(){
   g.innerHTML=`<g id="pezzi"></g><g id="uomoSushi">${SUSHI}</g>`;
   const u=g.querySelector('#uomoSushi'), sta=px=>u.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/20))*8})`);
   rumore('sbuca'); await tween(1100,640,1700,sta);
-  await breve('sushi1');
-  e.classList.add('su'); await sleep(500); await breve('sushi2');
+  await voce('sushi1');
+  e.classList.add('su'); await sleep(500); await voce('sushi2');
   u.querySelector('.rosso').setAttribute('opacity','.45'); u.querySelector('.bocca').setAttribute('d','M-14 -154q12 -12 26 0');
   await tween(0,1,500,k=>sta(640+Math.sin(k*18)*9));
-  await breve('sushi3');
+  await voce('sushi3');
   rumore('lancio'); u.querySelector('.vassoio').style.display='none';
   const p=g.querySelector('#pezzi');
   p.innerHTML=Array.from({length:18},(_,i)=>`<g>${pezzoSushi(i)}</g>`).join('');
@@ -1089,7 +1089,7 @@ async function custodi(){
   const a=g.querySelector('#agente1'), b=g.querySelector('#agente2');
   const sta=px=>{ a.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/20))*9})`); b.setAttribute('transform',`translate(${px+90},${GROUND-Math.abs(Math.cos(px/20))*9})`); };
   rumore('sbuca'); await tween(1120,200,1900,sta);
-  await breve('custode1');
+  await voce('custode1');
   await sleep(400); await tween(200,-250,1700,sta); g.innerHTML='';
 }
 const ESATTORE=`${OMBRA}${GAMBE('#555a66')}<rect x="-34" y="-146" width="68" height="86" rx="20" fill="#8d93a1" stroke="#2c2c2c" stroke-width="4"/><path d="M-14 -144l14 34 14 -34z" fill="#fff"/><path d="M-5 -136h10l3 30-8 9-8-9z" fill="#2c2c2c"/>
@@ -1110,12 +1110,12 @@ function palco(){
 }
 async function finale(){
   const box=document.getElementById('intro'), quadro=document.getElementById('introQuadro');
-  let saltata=false; document.getElementById('salta').onclick=()=>{ saltata=true; scartaVoci(); rumori.folla.pause(); };
+  let saltata=false; document.getElementById('salta').onclick=()=>{ saltata=true; if(vocePlaying) vocePlaying.pause(); rumori.folla.pause(); };
   quadro.innerHTML=palco(); box.style.display='flex';
   const s=quadro.querySelector('#scien'), t=quadro.querySelector('#esattore');
-  const passi=[async()=>{ rumore('folla'); await sleep(2000); }, ()=>breve('palco1'), async()=>{ rumore('folla'); await sleep(2500); },
-    async()=>{ rumori.folla.pause(); rumore('tasse'); await tween(1080,760,1600,px=>t.setAttribute('transform',`translate(${px},${360-Math.abs(Math.sin(px/20))*9})`)); await breve('tasse1'); },
-    ()=>breve('palco2'),
+  const passi=[async()=>{ rumore('folla'); await sleep(2000); }, ()=>voce('palco1'), async()=>{ rumore('folla'); await sleep(2500); },
+    async()=>{ rumori.folla.pause(); rumore('tasse'); await tween(1080,760,1600,px=>t.setAttribute('transform',`translate(${px},${360-Math.abs(Math.sin(px/20))*9})`)); await voce('tasse1'); },
+    ()=>voce('palco2'),
     async()=>{ rumore('scappa'); await tween(0,1,2200,k=>{ s.setAttribute('transform',`translate(${300-520*k},${360-Math.abs(Math.sin(k*30))*30})`); t.setAttribute('transform',`translate(${760-860*Math.max(0,k-.15)},${360-Math.abs(Math.cos(k*30))*14})`); }); await sleep(600); }];
   for(const p of passi){ if(saltata) break; await p(); }
   box.style.display='none'; quadro.innerHTML=''; rumori.folla.pause();
@@ -1195,8 +1195,7 @@ function startLevel(){
   starDef=L_().star?(L_().starPreset?[...L_().starPreset]:Array(L_().starSlots||2).fill(null)):[];
   curFirst=L_().cond||null; robotState=startState(L_(),null); newTrials(); robotX=START_X;
   drawScene(); drawTracker(); renderRobot(); drawBlueprint(); drawPalette(); drawSlots(); drawDots();
-  errori=0; aiutoLivello=-1; ultimoPasso=''; scartaVoci();
-  if(tutAperto){ document.getElementById('tut').style.display='none'; tutAperto=false; demo=false; tutLivello=-1; }   // cambiando livello il tutorial aperto si chiude
+  errori=0; aiutoLivello=-1; ultimoPasso='';
   if(L_().hand) setTimeout(showHand,800);
 }
 TOTAL_LEVELS=LEVELS.length;
@@ -1296,23 +1295,15 @@ fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
 const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
 const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3'), ladro:new Audio('suoni/ladro.mp3'), sirena:new Audio('suoni/sirena.mp3'), avvocato:new Audio('suoni/avvocato.mp3'), lancio:new Audio('suoni/lancio.mp3'), leone:new Audio('suoni/leone.mp3'), scappa:new Audio('suoni/scappa.mp3'), folla:new Audio('suoni/folla.mp3'), tasse:new Audio('suoni/tasse.mp3')};
 function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
-// dice una frase registrata; senza file resta zitto (mai la voce del browser). Le frasi vanno in fila: nessuna ne taglia un'altra.
-var coda=[];   // var: startLevel la usa già al primo avvio
+// dice una frase registrata; senza file resta zitto (mai la voce del browser)
 function voce(k){ return new Promise(res=>{
   const f=VOCI[FRASI[k]];
   if(!f||muto){ setTimeout(res, muto?1600:2200); return; }
-  coda.push({f,res}); if(!vocePlaying) prossimaVoce();
-}); }
-function prossimaVoce(){
-  const x=coda&&coda.shift(); if(!x){ musica.volume=.22; return; }
-  if(muto){ x.res(); return prossimaVoce(); }
-  const a=new Audio('voci/'+x.f); vocePlaying=a; musica.volume=.07; let finita=false;
-  const fine=()=>{ if(finita) return; finita=true; if(vocePlaying===a) vocePlaying=null; x.res(); prossimaVoce(); };
+  if(vocePlaying) vocePlaying.pause();
+  const a=new Audio('voci/'+f); vocePlaying=a; musica.volume=.07;
+  const fine=()=>{ if(vocePlaying===a){ vocePlaying=null; musica.volume=.22; } res(); };
   a.onended=fine; a.onerror=fine; a.onpause=fine; a.play().catch(fine);
-}
-function scartaVoci(){ if(coda) coda.splice(0).forEach(x=>x.res()); }   // cambiando scena le frasi in fila si scartano, quella che sta parlando finisce
-// la scena non resta ferma ad aspettare chi parla: al massimo un terzo di secondo, poi si muove mentre la voce continua
-const breve=k=>Promise.race([voce(k),sleep(350)]);
+}); }
 function applicaMuto(){
   document.querySelector('#musica .onde').style.display=muto?'none':'';
   document.querySelector('#musica .no').style.display=muto?'':'none';
@@ -1326,7 +1317,7 @@ document.querySelector('#einstein .disco').innerHTML=`<svg viewBox="-98 -318 196
 
 /* ---------- piccoli tutorial quando arriva la cosa difficile (utente 10/12/2026: «Appena arriva il problema fai un tutorial») ---------- */
 const TUT={12:'se',13:'se',15:'stella',18:'ripeti',19:'sestella'};
-var tutAperto=false, tutLivello=-1;   // var: startLevel li legge già al primo avvio
+let tutAperto=false, tutLivello=-1;
 function tutRobot(colore){
   const prima=robotState, x=robotX;
   robotState=startState(L_(),colore); robotState.lights=[colore]; robotX=START_X; renderRobot();
@@ -1354,7 +1345,7 @@ async function tutScena(box,pezzi,frase){
   const palle=[...box.querySelectorAll('.palla')];
   const voceFinita=voce(frase);
   for(const p of palle){ await sleep(450); p.classList.add('on'); tone(620,.08,'sine',.12); }
-  await Promise.race([voceFinita,sleep(300)]); await sleep(500);
+  await voceFinita; await sleep(500);
 }
 async function tutorial(){
   const tipo=TUT[current], n=current+1, L=L_(), t=document.getElementById('tut'), s=[...t.querySelectorAll('.scena')], avanti=document.getElementById('tutAvanti');
@@ -1417,7 +1408,7 @@ async function dimostra(){
   demo=true; document.body.style.pointerEvents='none'; document.getElementById('musica').style.pointerEvents='auto'; document.getElementById('casa').style.pointerEvents='auto';
   // la mano si vede per tutto il tutorial: porta il corpo, la testa e preme la bandiera
   hideHand(); manoA(...centro(document.querySelector('#palette .block[data-type="corpo"]')));
-  voce('demo1'); await sleep(2400); voce('demo2'); await vola('corpo',0); voce('demo3'); await vola('testa',1); voce('demo4'); await sleep(1200);
+  await voce('demo1'); await voce('demo2'); await vola('corpo',0); await voce('demo3'); await vola('testa',1); await voce('demo4');
   goBtn.classList.add('luce-forte'); const [fx,fy]=centro(goBtn); await manoVerso(fx,fy,700);
   for(let i=0;i<2;i++){ await manoVerso(fx,fy+18,200); tone(500,.08,'sine',.12); await manoVerso(fx,fy,200); }
   goBtn.classList.remove('luce-forte');
@@ -1448,8 +1439,8 @@ async function passante(){
   if(!partito||demo||running||drag||vocePlaying||spiegando||aiutoLivello===current||current<2||document.getElementById('overlay').style.display==='flex') return false;
   turno++;
   if(current>=5&&turno%3===0){ await esperimento(); return true; }
-  if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await breve(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
-  else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await breve(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
+  if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await voce(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
+  else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await voce(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
   return true;
 }
 let prossimo=performance.now()+30000;
@@ -1486,31 +1477,31 @@ setInterval(()=>{
 },600);
 async function notte(){
   demo=true; hideHand(); const n=document.getElementById('notte'); n.className=''; n.style.display='block';
-  await sleep(900); await breve('notte'); n.classList.add('vaaletto'); await sleep(3100);
+  await sleep(900); await voce('notte'); n.classList.add('vaaletto'); await sleep(3100);
   n.classList.add('spento'); await sleep(900); n.classList.add('dorme'); if(!muto){ russa.volume=.6; russa.play().catch(()=>{}); }
   await sleep(4200); russa.pause(); n.style.display='none';
 }
 async function mattino(){
-  document.getElementById('caffe').style.display='block'; await sleep(500); await breve('mattino'); await sleep(900);
-  const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2600); await breve('pul3'); await sleep(2500); s.classList.remove('passa');
+  document.getElementById('caffe').style.display='block'; await sleep(500); await voce('mattino'); await sleep(900);
+  const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2600); await voce('pul3'); await sleep(2500); s.classList.remove('passa');
   demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 const avantiNormale=document.getElementById('next').onclick;
 async function pizza(){
-  demo=true; const f=document.getElementById('fattorino'); f.classList.add('dentro'); await sleep(2100); await breve('piz1');
+  demo=true; const f=document.getElementById('fattorino'); f.classList.add('dentro'); await sleep(2100); await voce('piz1');
   document.getElementById('caffe').style.display='none'; document.getElementById('pizza').style.display='block'; rumore('sbuca');
-  const e=document.getElementById('einstein'); e.classList.add('su'); await sleep(500); await breve('piz2'); await sleep(500); e.classList.remove('su');
+  const e=document.getElementById('einstein'); e.classList.add('su'); await sleep(500); await voce('piz2'); await sleep(500); e.classList.remove('su');
   f.classList.remove('dentro'); await sleep(2100); demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 async function blackout(){
   demo=true; const n=document.getElementById('blackout'), l=document.getElementById('lampo'); rumore('stacca'); n.style.display='flex';
-  await sleep(1200); await breve('bui1'); await breve('bui2'); await sleep(300);
+  await sleep(1200); await voce('bui1'); await voce('bui2'); await sleep(300);
   n.style.display='none'; l.style.opacity=.85; rumore('sbuca'); await sleep(350); l.style.opacity=0;
   demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 async function esperimento(){
   const b=document.getElementById('botto'); b.className=''; b.style.display='block'; await sleep(1600);
-  b.classList.add('boom'); rumore('boom'); await sleep(900); await breve('bot1'); await sleep(500); b.style.display='none';
+  b.classList.add('boom'); rumore('boom'); await sleep(900); await voce('bot1'); await sleep(500); b.style.display='none';
 }
 document.getElementById('next').onclick=async()=>{
   const scena={4:'notte',9:'pizza',12:'sushi',16:'blackout'}[current];
@@ -1569,15 +1560,14 @@ function scenaIntro(n){
   }
   return `<svg viewBox="0 0 900 500">${s}</svg>`;
 }
-const DURATA_INTRO=[5461,6349,5774];
 async function introduzione(){
   const box=document.getElementById('intro'), quadro=document.getElementById('introQuadro');
   let saltata=false; box.style.display='flex';
-  document.getElementById('salta').onclick=()=>{ saltata=true; scartaVoci(); };
+  document.getElementById('salta').onclick=()=>{ saltata=true; if(vocePlaying) vocePlaying.pause(); };
   for(let n=1;n<=3&&!saltata;n++){
     quadro.innerHTML=scenaIntro(n); quadro.classList.remove('entra'); void quadro.offsetWidth; quadro.classList.add('entra');
-    rumore('sbuca'); voce('ein_intro'+n);
-    for(let k=0;k<DURATA_INTRO[n-1]/100&&!saltata;k++) await sleep(100);   // il disegno resta animato quanto serve a guardarlo
+    rumore('sbuca'); await voce('ein_intro'+n);
+    for(let k=0;k<8&&!saltata;k++) await sleep(100);
   }
   box.style.display='none'; quadro.innerHTML='';
   try{ localStorage.setItem('robot-intro','1'); }catch(e){}
@@ -1613,7 +1603,7 @@ window.PREMIAZIONE=(b,base)=>{
   document.body.appendChild(box);
   const q=id=>box.querySelector('#'+id), ein=q('pEin'), rob=q('pRobot'), bd=q('pBadge');
   const morbido=u=>{u=Math.max(0,Math.min(1,u));return 1-Math.pow(1-u,3);};
-  const eraDemo=demo; demo=true; hideHand(); scartaVoci(); musica.volume=.07; rumore('sbuca');
+  const eraDemo=demo; demo=true; hideHand(); if(vocePlaying) vocePlaying.pause(); musica.volume=.07; rumore('sbuca');
   let parlato=false, dato=false, voceBadge=null, chiuso=false; const t0=performance.now();
   (function giro(ora){ if(chiuso) return;
     const s=(ora-t0)/1000, con=s>=4.6, salta=a=>con?Math.abs(Math.sin(s*6+a))*32:0;
