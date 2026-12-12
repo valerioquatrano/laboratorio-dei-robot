@@ -110,6 +110,11 @@
   #signora{position:fixed;left:-260px;bottom:190px;width:220px;height:300px;z-index:40;pointer-events:none}
   #signora.passa{animation:passa 9s linear forwards}
   #signora.passa svg{animation:passetti .45s ease-in-out infinite}
+  #signora .gamba1{transform-origin:70px 232px}
+  #signora .gamba2{transform-origin:112px 232px}
+  #signora.passa .gamba1{animation:gamba .7s ease-in-out infinite}
+  #signora.passa .gamba2{animation:gamba .7s ease-in-out -.35s infinite}
+  @keyframes gamba{0%,100%{transform:rotate(30deg) translateY(0)}25%{transform:rotate(0deg) translateY(-14px)}50%{transform:rotate(-30deg) translateY(0)}75%{transform:rotate(0deg) translateY(0)}}
   #signora.passa.inciampa svg{animation:inciampa .9s ease-in-out 1}
   @keyframes passa{0%{left:-260px}30%{left:24vw}70%{left:40vw}100%{left:105vw}}
   @keyframes passetti{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}}
@@ -156,6 +161,10 @@
 
   /* signora e pizza passano solo nello spazio libero a destra: mai davanti al robot o al progetto */
   #signora{left:101vw;bottom:196px;width:170px;height:232px}
+  #signora.passa svg{animation:passetti .63s ease-in-out 4,passetti .45s ease-in-out 6.48s infinite}
+  #signora.passa .gamba1{animation:gamba .63s ease-in-out 4,gamba .7s ease-in-out 6.48s infinite}
+  #signora.passa .gamba2{animation:gamba .63s ease-in-out -.315s 4.5,gamba .7s ease-in-out 6.48s infinite}
+  #signora.passa.inciampa svg{animation:inciampa .9s ease-in-out 1}
   @keyframes passa{0%{left:101vw}28%{left:77vw}72%{left:76vw}100%{left:101vw}}
   #fattorino{left:101vw;bottom:196px;width:170px;height:255px}
   #fattorino.dentro{left:70vw}
@@ -242,8 +251,8 @@
  <ellipse cx="105" cy="288" rx="90" ry="9" fill="#000" opacity=".18"/>
  <path d="M178 40L128 262" stroke="#9a6a3a" stroke-width="9" stroke-linecap="round"/>
  <path d="M108 252q22-16 44 4l8 28q-34 12-64-2z" fill="#e9edf2" stroke="#9aa6b5" stroke-width="3"/>
- <path d="M70 232v46M112 232v46" stroke="#b9784f" stroke-width="15" stroke-linecap="round"/>
- <ellipse cx="62" cy="282" rx="20" ry="9" fill="#7a3a8a"/><ellipse cx="122" cy="282" rx="20" ry="9" fill="#7a3a8a"/>
+ <g class="gamba1"><path d="M70 232v46" stroke="#b9784f" stroke-width="15" stroke-linecap="round"/><ellipse cx="62" cy="282" rx="20" ry="9" fill="#7a3a8a"/></g>
+ <g class="gamba2"><path d="M112 232v46" stroke="#b9784f" stroke-width="15" stroke-linecap="round"/><ellipse cx="122" cy="282" rx="20" ry="9" fill="#7a3a8a"/></g>
  <path d="M52 140q39-22 78 0l14 104q-53 16-106 0z" fill="#5a9fd6" stroke="#33719f" stroke-width="4"/>
  <path d="M68 168h46l8 74q-31 8-62 0z" fill="#fff" stroke="#c9d2dd" stroke-width="3"/>
  <path d="M60 150q-34 24-22 58" fill="none" stroke="#b9784f" stroke-width="16" stroke-linecap="round"/>
@@ -903,10 +912,28 @@ function smoke(){
   for(let i=0;i<6;i++) s+=`<circle cx="${robotX-40+i*16}" cy="${GROUND-120}" r="14" fill="#888" opacity=".6"><animate attributeName="cy" from="${GROUND-120}" to="${GROUND-260}" dur="1s" fill="freeze"/><animate attributeName="opacity" from=".6" to="0" dur="1s" fill="freeze"/><animate attributeName="r" from="10" to="30" dur="1s" fill="freeze"/></circle>`;
   fx.innerHTML=s; setTimeout(()=>fx.innerHTML='',1100);
 }
+// scoppio disegnato: stella bianca, palline colorate che volano, lo schermo trema (bambini di 6 anni: vogliono il botto)
+function botto(el,grande,suono=true){
+  const r=(typeof el==='string'?document.querySelector(el):el).getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  if(suono) rumore('boom');
+  document.body.animate([{transform:'translate(0,0)'},{transform:'translate(-12px,8px)'},{transform:'translate(10px,-9px)'},{transform:'translate(-6px,5px)'},{transform:'translate(0,0)'}],{duration:grande?480:260});
+  const pezzo=(css,anim,ms)=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;pointer-events:none;z-index:60;'+css; document.body.appendChild(d); d.animate(anim,{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>d.remove(); };
+  const L=grande?240:120;
+  pezzo(`left:${x-L/2}px;top:${y-L/2}px;width:${L}px;height:${L}px;background:#fff3b0;clip-path:polygon(50% 0,60% 34%,95% 18%,70% 48%,100% 66%,63% 66%,66% 100%,48% 72%,22% 96%,32% 62%,0 58%,32% 45%,8% 14%,42% 32%)`,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.25)',opacity:.9},{transform:'scale(1.5)',opacity:0}],520);
+  const n=grande?26:12, C=['#ff3b3b','#ffc400','#2e86de','#43a047','#ff6682','#ffffff'];
+  for(let i=0;i<n;i++){ const a=i/n*6.28, d=(grande?150:80)+Math.random()*(grande?170:60), t=grande?26:16;
+    pezzo(`left:${x-t/2}px;top:${y-t/2}px;width:${t}px;height:${t}px;border-radius:${i%2?'50%':'3px'};background:${C[i%6]};border:2px solid #2c2c2c`,
+      [{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) rotate(300deg)`,opacity:1},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+90}px) rotate(560deg)`,opacity:0}],900); }
+}
 async function smash(base={}){
+  const da=robotX, qui=Math.min(robotX,MX);   // i pezzi volano in mezzo al laboratorio, non dietro il portale
+  await tween(da,qui,250,x=>{robotX=x;R(false,0,{...base,eyes:'dizzy'});});
+  botto('#robot',true);
   SND.crash(); setTimeout(()=>SND.pop(),150); setTimeout(()=>SND.bonk(),500); setTimeout(()=>SND.bonk(),750);
   await tween(0,1,1000,t=>R(false,0,{...base,eyes:'dizzy',ap:t}));
-  SND.tweet(); await sleep(1100);
+  SND.tweet(); await sleep(500);
+  const r=document.getElementById('robot'); botto('#robot',false,false); SND.pop();   // puff: i pezzi spariscono
+  await r.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).finished; await sleep(150);
 }
 async function fail(){
   const T=robotState.stack.map(p=>p.t), cnt=x=>T.filter(t=>t===x).length, ai=T.indexOf('antenna');
@@ -945,6 +972,7 @@ async function fail(){
   document.getElementById('blueprint').classList.add('shake'); await sleep(700);
   document.getElementById('blueprint').classList.remove('shake');
   robotState=startState(L_(),null); robotX=START_X; renderRobot(); drawLamps(-1);
+  document.getElementById('robot').getAnimations().forEach(a=>a.cancel());
 }
 /* Musichetta di vittoria simpatica (ElevenLabs): corta a ogni livello, piu lunga alla festa finale */
 function winTune(finale){
@@ -965,7 +993,7 @@ async function avvocato(frase='avvocato1'){
   const a=g.querySelector('#avvocato'), sta=px=>a.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/22))*7})`);
   rumore('avvocato');
   await tween(1120,860,1600,sta);
-  await voce(frase);
+  await breve(frase);
   await sleep(300);
   await tween(860,1180,1500,sta);
   g.innerHTML='';
@@ -985,7 +1013,7 @@ async function polizia(){
                   b.setAttribute('transform',`translate(${px+78},${GROUND-Math.abs(Math.cos(px/20))*9})`); };
   rumore('sirena');
   await tween(1120,150,1900,sta);                    // arrivano da destra fino a davanti al laboratorio
-  await voce('polizia1');
+  await breve('polizia1');
   await tween(150,200,250,sta); await tween(200,150,250,sta);
   await sleep(500);
   await tween(150,-200,1700,sta);                    // corrono via all'inseguimento
@@ -1007,7 +1035,7 @@ async function ruba(){
   const metti=(px,py,k)=>s.setAttribute('transform',`translate(${px},${py}) scale(${k})`);
   rumore('ladro');
   await tween(1100,x+140,1600,sta);
-  await voce('ladro1');
+  await breve('ladro1');
   s.innerHTML=SACCO; metti(x+80,GROUND-100,.2);
   await tween(0,1,500,k=>metti(x+80-80*k,GROUND-100-220*k,.2+.85*k));     // il sacco sale sopra il robot
   await tween(0,1,500,k=>metti(x,GROUND-320+320*k,1.05));                  // e cala su di lui
@@ -1018,10 +1046,12 @@ async function ruba(){
   g.innerHTML='';
 }
 async function win(){
-  renderRobot(true); await voce(L_().cond?`bene_se${current+1}${curFirst===L_().cond?'r':'n'}`:'bene_'+tipoLivello(L_()));      // perche ha funzionato
+  renderRobot(true); await breve(L_().cond?`bene_se${current+1}${curFirst===L_().cond?'r':'n'}`:'bene_'+tipoLivello(L_()));      // perche ha funzionato
   if(!L_().final) winTune(false);
-  for(let k=0;k<3;k++){ await tween(0,-25,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);});
-                        await tween(-25,0,180,y=>{document.getElementById('robot').setAttribute('transform',`translate(${robotX},${GROUND+y})`);}); }
+  const rob=()=>document.getElementById('robot');
+  for(let k=0;k<3;k++){ botto('#robot',k===2,k!==1);
+    await tween(0,1,520,t=>rob().setAttribute('transform',`translate(${robotX},${GROUND-95*Math.sin(t*Math.PI)}) rotate(${k===2?360*t:14*Math.sin(t*6.28)*(k?-1:1)},0,-90) scale(${1+.08*Math.sin(t*12.56)},${1-.08*Math.sin(t*12.56)})`)); }
+  rob().setAttribute('transform',`translate(${robotX},${GROUND})`);
   await sleep(400);
   const evento={3:ruba,5:polizia,7:avvocato,14:leone,15:custodi,17:()=>avvocato('avvleone1'),19:finale}[current];
   if(evento){ if(current!==19) await sleep(3500); await evento(); }      // prima finisce la musichetta
@@ -1046,11 +1076,11 @@ async function sushi(){
   g.innerHTML=`<g id="pezzi"></g><g id="uomoSushi">${SUSHI}</g>`;
   const u=g.querySelector('#uomoSushi'), sta=px=>u.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/20))*8})`);
   rumore('sbuca'); await tween(1100,640,1700,sta);
-  await voce('sushi1');
-  e.classList.add('su'); await sleep(500); await voce('sushi2');
+  await breve('sushi1');
+  e.classList.add('su'); await sleep(500); await breve('sushi2');
   u.querySelector('.rosso').setAttribute('opacity','.45'); u.querySelector('.bocca').setAttribute('d','M-14 -154q12 -12 26 0');
   await tween(0,1,500,k=>sta(640+Math.sin(k*18)*9));
-  await voce('sushi3');
+  await breve('sushi3');
   rumore('lancio'); u.querySelector('.vassoio').style.display='none';
   const p=g.querySelector('#pezzi');
   p.innerHTML=Array.from({length:18},(_,i)=>`<g>${pezzoSushi(i)}</g>`).join('');
@@ -1089,7 +1119,7 @@ async function custodi(){
   const a=g.querySelector('#agente1'), b=g.querySelector('#agente2');
   const sta=px=>{ a.setAttribute('transform',`translate(${px},${GROUND-Math.abs(Math.sin(px/20))*9})`); b.setAttribute('transform',`translate(${px+90},${GROUND-Math.abs(Math.cos(px/20))*9})`); };
   rumore('sbuca'); await tween(1120,200,1900,sta);
-  await voce('custode1');
+  await breve('custode1');
   await sleep(400); await tween(200,-250,1700,sta); g.innerHTML='';
 }
 const ESATTORE=`${OMBRA}${GAMBE('#555a66')}<rect x="-34" y="-146" width="68" height="86" rx="20" fill="#8d93a1" stroke="#2c2c2c" stroke-width="4"/><path d="M-14 -144l14 34 14 -34z" fill="#fff"/><path d="M-5 -136h10l3 30-8 9-8-9z" fill="#2c2c2c"/>
@@ -1110,12 +1140,12 @@ function palco(){
 }
 async function finale(){
   const box=document.getElementById('intro'), quadro=document.getElementById('introQuadro');
-  let saltata=false; document.getElementById('salta').onclick=()=>{ saltata=true; if(vocePlaying) vocePlaying.pause(); rumori.folla.pause(); };
+  let saltata=false; document.getElementById('salta').onclick=()=>{ saltata=true; scartaVoci(); rumori.folla.pause(); };
   quadro.innerHTML=palco(); box.style.display='flex';
   const s=quadro.querySelector('#scien'), t=quadro.querySelector('#esattore');
-  const passi=[async()=>{ rumore('folla'); await sleep(2000); }, ()=>voce('palco1'), async()=>{ rumore('folla'); await sleep(2500); },
-    async()=>{ rumori.folla.pause(); rumore('tasse'); await tween(1080,760,1600,px=>t.setAttribute('transform',`translate(${px},${360-Math.abs(Math.sin(px/20))*9})`)); await voce('tasse1'); },
-    ()=>voce('palco2'),
+  const passi=[async()=>{ rumore('folla'); await sleep(2000); }, ()=>breve('palco1'), async()=>{ rumore('folla'); await sleep(2500); },
+    async()=>{ rumori.folla.pause(); rumore('tasse'); await tween(1080,760,1600,px=>t.setAttribute('transform',`translate(${px},${360-Math.abs(Math.sin(px/20))*9})`)); await breve('tasse1'); },
+    ()=>breve('palco2'),
     async()=>{ rumore('scappa'); await tween(0,1,2200,k=>{ s.setAttribute('transform',`translate(${300-520*k},${360-Math.abs(Math.sin(k*30))*30})`); t.setAttribute('transform',`translate(${760-860*Math.max(0,k-.15)},${360-Math.abs(Math.cos(k*30))*14})`); }); await sleep(600); }];
   for(const p of passi){ if(saltata) break; await p(); }
   box.style.display='none'; quadro.innerHTML=''; rumori.folla.pause();
@@ -1195,7 +1225,8 @@ function startLevel(){
   starDef=L_().star?(L_().starPreset?[...L_().starPreset]:Array(L_().starSlots||2).fill(null)):[];
   curFirst=L_().cond||null; robotState=startState(L_(),null); newTrials(); robotX=START_X;
   drawScene(); drawTracker(); renderRobot(); drawBlueprint(); drawPalette(); drawSlots(); drawDots();
-  errori=0; aiutoLivello=-1; ultimoPasso='';
+  errori=0; aiutoLivello=-1; ultimoPasso=''; scartaVoci();
+  if(tutAperto){ tutGiro++; document.getElementById('tut').style.display='none'; tutAperto=false; demo=false; tutLivello=-1; }   // cambiando livello il tutorial aperto si chiude
   if(L_().hand) setTimeout(showHand,800);
 }
 TOTAL_LEVELS=LEVELS.length;
@@ -1240,6 +1271,7 @@ const FRASI={
  palco1:'Signore e signori, ecco il mio robot!',
  tasse1:'Ottima idea! Ecco le tasse!',
  palco2:'Le tasse? Aiuto, io scappo!',
+ ein_premio:'Il tuo robot è un capolavoro!',
  ein_intro1:'Voglio creare un robot! Non so come, ma voglio crearlo!',
  ein_intro2:'La testa, il corpo, l\'antenna. Ma in che ordine?',
  ein_intro3:'Ho un\'idea! Tu mi aiuti. Si comincia a lavorare!',
@@ -1294,15 +1326,23 @@ fetch('voci/indice.json').then(r=>r.json()).then(j=>VOCI=j).catch(()=>{});
 const musica=new Audio('suoni/musica.mp3'); musica.loop=true; musica.volume=.22;
 const rumori={secchio:new Audio('suoni/secchio.mp3'), sbuca:new Audio('suoni/sbuca.mp3'), boom:new Audio('suoni/boom.mp3'), stacca:new Audio('suoni/stacca.mp3'), getto:new Audio('suoni/getto.mp3'), vittoria:new Audio('suoni/vittoria.mp3'), festa:new Audio('suoni/festa.mp3'), ladro:new Audio('suoni/ladro.mp3'), sirena:new Audio('suoni/sirena.mp3'), avvocato:new Audio('suoni/avvocato.mp3'), lancio:new Audio('suoni/lancio.mp3'), leone:new Audio('suoni/leone.mp3'), scappa:new Audio('suoni/scappa.mp3'), folla:new Audio('suoni/folla.mp3'), tasse:new Audio('suoni/tasse.mp3')};
 function rumore(n){ if(muto) return; const a=rumori[n]; a.currentTime=0; a.volume=.7; a.play().catch(()=>{}); }
-// dice una frase registrata; senza file resta zitto (mai la voce del browser)
+// dice una frase registrata; senza file resta zitto (mai la voce del browser). Le frasi vanno in fila: nessuna ne taglia un'altra.
+var coda=[];   // var: startLevel la usa già al primo avvio
 function voce(k){ return new Promise(res=>{
   const f=VOCI[FRASI[k]];
   if(!f||muto){ setTimeout(res, muto?1600:2200); return; }
-  if(vocePlaying) vocePlaying.pause();
-  const a=new Audio('voci/'+f); vocePlaying=a; musica.volume=.07;
-  const fine=()=>{ if(vocePlaying===a){ vocePlaying=null; musica.volume=.22; } res(); };
-  a.onended=fine; a.onerror=fine; a.onpause=fine; a.play().catch(fine);
+  coda.push({f,res}); if(!vocePlaying) prossimaVoce();
 }); }
+function prossimaVoce(){
+  const x=coda&&coda.shift(); if(!x){ musica.volume=.22; return; }
+  if(muto){ x.res(); return prossimaVoce(); }
+  const a=new Audio('voci/'+x.f); vocePlaying=a; musica.volume=.07; let finita=false;
+  const fine=()=>{ if(finita) return; finita=true; if(vocePlaying===a) vocePlaying=null; x.res(); prossimaVoce(); };
+  a.onended=fine; a.onerror=fine; a.onpause=fine; a.play().catch(fine);
+}
+function scartaVoci(){ if(coda) coda.splice(0).forEach(x=>x.res()); }   // cambiando scena le frasi in fila si scartano, quella che sta parlando finisce
+// la scena non resta ferma ad aspettare chi parla: al massimo un terzo di secondo, poi si muove mentre la voce continua
+const breve=k=>Promise.race([voce(k),sleep(350)]);
 function applicaMuto(){
   document.querySelector('#musica .onde').style.display=muto?'none':'';
   document.querySelector('#musica .no').style.display=muto?'':'none';
@@ -1316,7 +1356,7 @@ document.querySelector('#einstein .disco').innerHTML=`<svg viewBox="-98 -318 196
 
 /* ---------- piccoli tutorial quando arriva la cosa difficile (utente 10/12/2026: «Appena arriva il problema fai un tutorial») ---------- */
 const TUT={12:'se',13:'se',15:'stella',18:'ripeti',19:'sestella'};
-let tutAperto=false, tutLivello=-1;
+var tutAperto=false, tutLivello=-1, tutGiro=0;   // var: startLevel li legge già al primo avvio
 function tutRobot(colore){
   const prima=robotState, x=robotX;
   robotState=startState(L_(),colore); robotState.lights=[colore]; robotX=START_X; renderRobot();
@@ -1339,30 +1379,32 @@ const tutPalla=c=>{ const p=tutEl('palla'); p.style.background=COLORS[c].ball; r
 const tutArco=c=>`<svg viewBox="0 0 60 40"><path d="M4 14h30V4l22 16-22 16V26H4z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const tutFr=()=>tutEl('fr',tutArco('#2c2c2c'));
 async function tutScena(box,pezzi,frase){
+  const giro=tutGiro;
   box.innerHTML=''; pezzi.forEach(p=>box.appendChild(p)); box.classList.add('on');
   const rob=box.querySelector('.rob'); if(rob) tutFreccia(rob,rob.dataset.colore);
   const palle=[...box.querySelectorAll('.palla')];
   const voceFinita=voce(frase);
-  for(const p of palle){ await sleep(450); p.classList.add('on'); tone(620,.08,'sine',.12); }
-  await voceFinita; await sleep(500);
+  for(const p of palle){ await sleep(450); if(giro!==tutGiro) return; p.classList.add('on'); tone(620,.08,'sine',.12); }
+  await Promise.race([voceFinita,sleep(300)]); await sleep(500);
 }
 async function tutorial(){
   const tipo=TUT[current], n=current+1, L=L_(), t=document.getElementById('tut'), s=[...t.querySelectorAll('.scena')], avanti=document.getElementById('tutAvanti');
-  tutAperto=true; demo=true; hideHand(); s.forEach(e=>{ e.classList.remove('on'); e.innerHTML=''; }); avanti.style.display='none'; t.style.display='flex';
+  tutAperto=true; demo=true; const giro=++tutGiro; hideHand(); s.forEach(e=>{ e.classList.remove('on'); e.innerHTML=''; }); avanti.style.display='none'; t.style.display='flex';
   const robot=c=>{ const d=tutRobot(c); d.dataset.colore=c; return d; };
   const esito=c=>run(L.target,startState(L,c),L.star).lights.slice(1).map(tutPalla);
   const stella=()=>tutEl('pezzo',ICON.star);
   if(tipo==='se'||tipo==='sestella'){
-    await tutScena(s[0],[robot(L.cond),tutFr(),...(tipo==='sestella'?[stella(),tutFr()]:[]),...esito(L.cond)],`tut${n}a`);
+    await tutScena(s[0],[robot(L.cond),tutFr(),...(tipo==='sestella'?[stella(),tutFr()]:[]),...esito(L.cond)],`tut${n}a`); if(giro!==tutGiro) return;
     await tutScena(s[1],[robot(L.alt),tutFr(),...esito(L.alt)],`tut${n}b`);
   } else if(tipo==='stella'){
-    await tutScena(s[0],[stella(),tutEl('fr','='),...L.star.map(k=>tutPalla(k==='lr'?'rossa':k==='lg'?'gialla':'blu'))],`tut${n}a`);
+    await tutScena(s[0],[stella(),tutEl('fr','='),...L.star.map(k=>tutPalla(k==='lr'?'rossa':k==='lg'?'gialla':'blu'))],`tut${n}a`); if(giro!==tutGiro) return;
     await tutScena(s[1],[stella(),tutFr(),...L.star.map(k=>tutPalla(k==='lr'?'rossa':k==='lg'?'gialla':'blu'))],`tut${n}b`);
   } else {
-    await tutScena(s[0],[tutPalla('blu')],`tut${n}a`);
+    await tutScena(s[0],[tutPalla('blu')],`tut${n}a`); if(giro!==tutGiro) return;
     const r=tutEl('pezzo rip',ICON.ripeti+'<span>2</span>'+ICON.star);
     await tutScena(s[1],[r,tutFr(),...['rossa','gialla','rossa','gialla'].map(tutPalla)],`tut${n}b`);
   }
+  if(giro!==tutGiro) return;   // il livello è cambiato: questo tutorial non deve accendere l'Avanti di un altro
   avanti.style.display='flex';
 }
 document.getElementById('tutAvanti').onclick=()=>{
@@ -1401,13 +1443,13 @@ async function vola(tipo,posto){
   await manoVerso(...centro(blocco),400);
   const [ax,ay]=centro(blocco), [bx,by]=centro(casella), g=makeBlock(tipo); g.id='ghost'; document.body.appendChild(g);
   await tween(0,1,1100,k=>{ const x=ax+(bx-ax)*k, y=ay+(by-ay)*k; g.style.left=x+'px'; g.style.top=y+'px'; manoA(x,y); });
-  g.remove(); program[posto]=tipo; SND.drop(); drawSlots();
+  g.remove(); program[posto]=tipo; SND.drop(); drawSlots(); botto(`.slot[data-i="${posto}"]`,false);
 }
 async function dimostra(){
   demo=true; document.body.style.pointerEvents='none'; document.getElementById('musica').style.pointerEvents='auto'; document.getElementById('casa').style.pointerEvents='auto';
   // la mano si vede per tutto il tutorial: porta il corpo, la testa e preme la bandiera
   hideHand(); manoA(...centro(document.querySelector('#palette .block[data-type="corpo"]')));
-  await voce('demo1'); await voce('demo2'); await vola('corpo',0); await voce('demo3'); await vola('testa',1); await voce('demo4');
+  voce('demo1'); await sleep(2400); voce('demo2'); await vola('corpo',0); voce('demo3'); await vola('testa',1); voce('demo4'); await sleep(1200);
   goBtn.classList.add('luce-forte'); const [fx,fy]=centro(goBtn); await manoVerso(fx,fy,700);
   for(let i=0;i<2;i++){ await manoVerso(fx,fy+18,200); tone(500,.08,'sine',.12); await manoVerso(fx,fy,200); }
   goBtn.classList.remove('luce-forte');
@@ -1438,8 +1480,8 @@ async function passante(){
   if(!partito||demo||running||drag||vocePlaying||spiegando||aiutoLivello===current||current<2||document.getElementById('overlay').style.display==='flex') return false;
   turno++;
   if(current>=5&&turno%3===0){ await esperimento(); return true; }
-  if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await voce(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
-  else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await voce(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
+  if(turno%2){ const e=document.getElementById('einstein'); rumore('sbuca'); e.classList.add('su'); await sleep(500); await breve(turno%4===1?'ein1':'ein2'); await sleep(700); e.classList.remove('su'); }
+  else { const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2300); rumore('secchio'); s.classList.add('inciampa'); await sleep(900); s.classList.remove('inciampa'); await breve(turno%4===2?'pul1':'pul2'); await sleep(3000); s.classList.remove('passa'); }
   return true;
 }
 let prossimo=performance.now()+30000;
@@ -1476,31 +1518,31 @@ setInterval(()=>{
 },600);
 async function notte(){
   demo=true; hideHand(); const n=document.getElementById('notte'); n.className=''; n.style.display='block';
-  await sleep(900); await voce('notte'); n.classList.add('vaaletto'); await sleep(3100);
+  await sleep(900); await breve('notte'); n.classList.add('vaaletto'); await sleep(3100);
   n.classList.add('spento'); await sleep(900); n.classList.add('dorme'); if(!muto){ russa.volume=.6; russa.play().catch(()=>{}); }
   await sleep(4200); russa.pause(); n.style.display='none';
 }
 async function mattino(){
-  document.getElementById('caffe').style.display='block'; await sleep(500); await voce('mattino'); await sleep(900);
-  const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2600); await voce('pul3'); await sleep(2500); s.classList.remove('passa');
+  document.getElementById('caffe').style.display='block'; await sleep(500); await breve('mattino'); await sleep(900);
+  const s=document.getElementById('signora'); s.classList.add('passa'); await sleep(2600); await breve('pul3'); await sleep(2500); s.classList.remove('passa');
   demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 const avantiNormale=document.getElementById('next').onclick;
 async function pizza(){
-  demo=true; const f=document.getElementById('fattorino'); f.classList.add('dentro'); await sleep(2100); await voce('piz1');
+  demo=true; const f=document.getElementById('fattorino'); f.classList.add('dentro'); await sleep(2100); await breve('piz1');
   document.getElementById('caffe').style.display='none'; document.getElementById('pizza').style.display='block'; rumore('sbuca');
-  const e=document.getElementById('einstein'); e.classList.add('su'); await sleep(500); await voce('piz2'); await sleep(500); e.classList.remove('su');
+  const e=document.getElementById('einstein'); e.classList.add('su'); await sleep(500); await breve('piz2'); await sleep(500); e.classList.remove('su');
   f.classList.remove('dentro'); await sleep(2100); demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 async function blackout(){
   demo=true; const n=document.getElementById('blackout'), l=document.getElementById('lampo'); rumore('stacca'); n.style.display='flex';
-  await sleep(1200); await voce('bui1'); await voce('bui2'); await sleep(300);
+  await sleep(1200); await breve('bui1'); await breve('bui2'); await sleep(300);
   n.style.display='none'; l.style.opacity=.85; rumore('sbuca'); await sleep(350); l.style.opacity=0;
   demo=false; ultimoClic=performance.now(); prossimo=performance.now()+55000;
 }
 async function esperimento(){
   const b=document.getElementById('botto'); b.className=''; b.style.display='block'; await sleep(1600);
-  b.classList.add('boom'); rumore('boom'); await sleep(900); await voce('bot1'); await sleep(500); b.style.display='none';
+  b.classList.add('boom'); rumore('boom'); await sleep(900); await breve('bot1'); await sleep(500); b.style.display='none';
 }
 document.getElementById('next').onclick=async()=>{
   const scena={4:'notte',9:'pizza',12:'sushi',16:'blackout'}[current];
@@ -1559,14 +1601,15 @@ function scenaIntro(n){
   }
   return `<svg viewBox="0 0 900 500">${s}</svg>`;
 }
+const DURATA_INTRO=[5461,6349,5774];
 async function introduzione(){
   const box=document.getElementById('intro'), quadro=document.getElementById('introQuadro');
   let saltata=false; box.style.display='flex';
-  document.getElementById('salta').onclick=()=>{ saltata=true; if(vocePlaying) vocePlaying.pause(); };
+  document.getElementById('salta').onclick=()=>{ saltata=true; scartaVoci(); };
   for(let n=1;n<=3&&!saltata;n++){
     quadro.innerHTML=scenaIntro(n); quadro.classList.remove('entra'); void quadro.offsetWidth; quadro.classList.add('entra');
-    rumore('sbuca'); await voce('ein_intro'+n);
-    for(let k=0;k<8&&!saltata;k++) await sleep(100);
+    rumore('sbuca'); voce('ein_intro'+n);
+    for(let k=0;k<DURATA_INTRO[n-1]/100&&!saltata;k++) await sleep(100);   // il disegno resta animato quanto serve a guardarlo
   }
   box.style.display='none'; quadro.innerHTML='';
   try{ localStorage.setItem('robot-intro','1'); }catch(e){}
@@ -1576,6 +1619,50 @@ document.getElementById('via').onclick=async()=>{
   let vista=false; try{ vista=!!localStorage.getItem('robot-intro'); }catch(e){}
   if(!vista){ demo=true; livelloVisto=current; await introduzione(); demo=false; ultimoClic=performance.now(); prossimo=performance.now()+30000; }
   if(current===0&&completed===0) setTimeout(dimostra,300); else livelloVisto=-1;
+};
+/* ---------- premiazione: Einstein esce dalla macchina e dà il badge al robot (Valerio 12/12/2026); la chiama ej.js dopo la festa ---------- */
+window.PREMIAZIONE=(b,base)=>{
+  const badge=b[2].replace('<svg ','<svg x="-220" y="-143" width="440" height="286" ');
+  const righe=['']; b[1].split(' ').forEach(q=>{const pr=(righe[righe.length-1]+' '+q).trim(); if(pr.length>24&&righe[righe.length-1]) righe.push(q); else righe[righe.length-1]=pr;});
+  const F="font-family=\"'Arial Rounded MT Bold','Nunito',system-ui\" font-weight=\"900\" text-anchor=\"middle\" stroke=\"#2c2c2c\" stroke-linejoin=\"round\" paint-order=\"stroke\"";
+  const cols=['#ff3b3b','#ffc400','#2f86ff','#2fa84f','#ff9aa8'];
+  const box=document.createElement('div'); box.id='premio'; box.style.cssText='position:fixed;inset:0;z-index:96;background:#f5efe2;display:flex;align-items:center;justify-content:center';
+  box.innerHTML=`<svg viewBox="0 0 1280 720" style="width:100%;height:100%">
+    <rect x="-900" y="620" width="3100" height="900" fill="#c9b08a"/>
+    <g id="pCor" style="display:none">${Array.from({length:70},(_,i)=>`<rect x="${(i*263)%1270}" y="-20" width="11" height="17" fill="${cols[i%5]}"><animate attributeName="y" from="-30" to="740" dur="${1.8+i%5*.4}s" begin="${(i%9)*-.4}s" repeatCount="indefinite"/></rect>`).join('')}</g>
+    <path d="M60 330h300v290H60z M95 385h230v235H95z" fill="#e36b2c" fill-rule="evenodd" stroke="#a8471a" stroke-width="7"/>
+    <rect x="95" y="385" width="230" height="235" fill="#3a2f4d"/>
+    ${[0,1,2,3,4].map(k=>`<circle cx="${130+k*40}" cy="358" r="12" fill="#7dff8a" stroke="#fff" stroke-width="3"><animate attributeName="opacity" values="1;.25;1" dur="1s" begin="${k*.18}s" repeatCount="indefinite"/></circle>`).join('')}
+    <g id="pRobot">${robotSVG(targetState(L_(),L_().cond),false,true)}</g>
+    <g id="pEin">${scienziato()}</g>
+    <g id="pFum" style="display:none"><ellipse cx="640" cy="170" rx="360" ry="100" fill="#fff" stroke="#2c2c2c" stroke-width="6"/><path d="M420 248L300 345L500 262" fill="#fff" stroke="#2c2c2c" stroke-width="6" stroke-linejoin="round"/>
+      <text x="640" y="155" font-family="system-ui" font-weight="900" font-size="46" fill="#2c2c2c" text-anchor="middle">Il tuo robot</text><text x="640" y="215" font-family="system-ui" font-weight="900" font-size="46" fill="#2c2c2c" text-anchor="middle">è un capolavoro!</text></g>
+    <g id="pBadge" style="display:none"><rect x="-234" y="-157" width="468" height="314" rx="28" fill="#ffc928" stroke="#2c2c2c" stroke-width="8"/>${badge}</g>
+    <g id="pNome" style="display:none"><text ${F} x="640" y="95" font-size="70" fill="#ffc928" stroke-width="16">HAI VINTO IL BADGE!</text>
+      ${righe.map((r,i)=>`<text ${F} x="640" y="${520+i*56}" font-size="46" fill="#fff" stroke-width="12">${r}</text>`).join('')}</g>
+    <g id="pVia" role="button" aria-label="Avanti" style="display:none;cursor:pointer"><circle cx="640" cy="655" r="58" fill="#ffe14d"><animate attributeName="r" values="60;76;60" dur=".8s" repeatCount="indefinite"/></circle>
+      <circle cx="640" cy="655" r="52" fill="#2fa84f" stroke="#fff" stroke-width="7"/><path d="M612 645h26v-16l30 26-30 26v-16h-26z" fill="#fff"/></g></svg>`;
+  document.body.appendChild(box);
+  const q=id=>box.querySelector('#'+id), ein=q('pEin'), rob=q('pRobot'), bd=q('pBadge');
+  const morbido=u=>{u=Math.max(0,Math.min(1,u));return 1-Math.pow(1-u,3);};
+  const eraDemo=demo; demo=true; hideHand(); scartaVoci(); musica.volume=.07; rumore('sbuca');
+  let parlato=false, dato=false, voceBadge=null, chiuso=false; const t0=performance.now();
+  (function giro(ora){ if(chiuso) return;
+    const s=(ora-t0)/1000, con=s>=4.6, salta=a=>con?Math.abs(Math.sin(s*6+a)):0;   // molleggio coi piedi a terra: l'ombra resta al suolo
+    const molla=a=>`${1-salta(a)*.06},${1+salta(a)*.1}`;
+    if(!parlato&&s>1.4){parlato=true; voce('ein_premio');}
+    if(!dato&&con){dato=true; rumore('vittoria'); if(!muto){voceBadge=new Audio(base+'voci/badge-'+b[0]+'.mp3'); voceBadge.play().catch(()=>{});}}
+    const u=morbido(s/1.3);
+    ein.setAttribute('transform',`translate(210,${620-Math.sin(u*Math.PI)*120}) scale(${.15+.8*u}) scale(${molla(0)})`);
+    rob.setAttribute('transform',`translate(1090,620) scale(.85) scale(${molla(1.6)})`);
+    q('pFum').style.display=s>1.4&&!con?'':'none';
+    q('pCor').style.display=con?'':'none';
+    if(con){const v=morbido((s-4.6)/1); bd.style.display=''; bd.setAttribute('transform',`translate(${300+340*v},${480-170*v-Math.sin(v*Math.PI)*90}) rotate(${(1-v)*-200}) scale(${.25+.75*v})`);
+      if(v>=1) q('pNome').style.display='';}
+    if(s>9) q('pVia').style.display='';
+    requestAnimationFrame(giro); })(t0);
+  q('pVia').onclick=()=>{ chiuso=true; box.remove(); demo=eraDemo; musica.volume=.22; ultimoClic=performance.now(); };
+  return true;
 };
 applicaMuto();
 </script>
