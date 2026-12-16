@@ -1025,7 +1025,7 @@ async function win(){
   await sleep(400);
   const evento={3:ruba,5:polizia,7:avvocato,14:leone,15:custodi,17:()=>avvocato('avvleone1'),19:finale}[current];
   if(evento){ if(current!==19) await sleep(3500); await evento(); }      // prima finisce la musichetta
-  completed=Math.max(completed,current+1); try{localStorage.setItem(CHIAVE,completed)}catch(e){}
+  completed=Math.max(completed,current+1); try{localStorage.setItem(CHIAVE,completed);if(current+1>=20)localStorage.setItem('robot-finita','1')}catch(e){}
   if(L_().final) winTune(true);
   showLab();
 }
